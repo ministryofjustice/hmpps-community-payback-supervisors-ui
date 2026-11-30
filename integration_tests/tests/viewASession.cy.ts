@@ -244,7 +244,7 @@ context('Session', () => {
 
       // Then I should not see links or names for each LAO
       sessionPage.shouldShowAppointmentsWithNoLink()
-      sessionPage.shouldShowAppointmentsWithNoName()
+      sessionPage.shouldShowAppointmentsWithRestrictedAccess()
     })
   })
 
