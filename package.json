@@ -44,7 +44,7 @@
     "@ministryofjustice/hmpps-monitoring": "^2.2.0",
     "@ministryofjustice/hmpps-probation-frontend-components": "1.3.0",
     "@ministryofjustice/hmpps-rest-client": "^2.3.0",
-    "@sentry/node": "^11.16.0",
+    "@sentry/node": "^11.17.0",
     "bunyan": "^1.8.15",
     "bunyan-format": "^0.2.1",
     "compression": "^1.8.2",
@@ -66,7 +66,7 @@
     "passport-oauth2": "^1.8.0",
     "path-to-regexp": "8.4.2",
     "qs": "^6.17.1",
-    "redis": "^6.3.1",
+    "redis": "^6.4.0",
     "static-path": "^0.0.4",
     "superagent": "^10.4.2"
   },
@@ -77,7 +77,7 @@
     "@ministryofjustice/eslint-config-hmpps": "^1.0.4",
     "@ministryofjustice/hmpps-npm-script-allowlist": "0.1.0",
     "@ministryofjustice/hmpps-precommit-hooks": "^3.1.0",
-    "@ministryofjustice/hmpps-probation-integration-e2e-tests": "1.331.0",
+    "@ministryofjustice/hmpps-probation-integration-e2e-tests": "1.334.0",
     "@playwright/test": "1.65.1",
     "@tsconfig/node26": "^26.0.2",
     "@types/bunyan": "^1.8.11",
@@ -109,7 +109,7 @@
     "jest-html-reporter": "^4.4.3",
     "jest-junit": "17.0.0",
     "jsonwebtoken": "^9.0.3",
-    "lint-staged": "^17.6.1",
+    "lint-staged": "^17.6.2",
     "nock": "^15.0.6",
     "prettier": "^3.10.1",
     "prettier-plugin-jinja-template": "^2.2.0",
@@ -129,7 +129,7 @@
     "@opentelemetry/resources": "2.12.1",
     "@opentelemetry/sdk-trace-base": "2.12.0",
     "@opentelemetry/sdk-trace-web": "2.12.0",
-    "brace-expansion": "5.0.13",
+    "brace-expansion": "5.1.0",
     "moment": "^2.31.0"
   }
 }
