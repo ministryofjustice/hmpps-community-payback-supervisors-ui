@@ -60,59 +60,72 @@ describe('GET 404', () => {
   })
 })
 
+const handleError = (production: boolean, error: Partial<HTTPError>) => {
+  const req: DeepMocked<Request> = createMock<Request>({
+    originalUrl: '/somewhere',
+  })
+
+  const res: DeepMocked<Response> = createMock<Response>({
+    locals: {
+      user: { username: 'test-user' },
+    },
+    status: jest.fn(),
+    render: jest.fn(),
+    redirect: jest.fn(),
+  })
+
+  createErrorHandler(production)(error as HTTPError, req, res, jest.fn())
+
+  return res
+}
+
 describe('GET 500', () => {
   it('should render the 500 template in production mode', () => {
-    const handler = createErrorHandler(true)
+    const res = handleError(true, { status: 500 })
 
-    const error: HTTPError = createMock<HTTPError>({
-      status: 500,
-    })
-
-    const req: DeepMocked<Request> = createMock<Request>({
-      originalUrl: '/somewhere',
-    })
-
-    const res: DeepMocked<Response> = createMock<Response>({
-      locals: {
-        user: { username: 'test-user' },
-      },
-      status: jest.fn(),
-      render: jest.fn(),
-      redirect: jest.fn(),
-    })
-
-    const next = jest.fn()
-
-    handler(error, req, res, next)
     expect(res.status).toHaveBeenCalledWith(500)
     expect(res.render).toHaveBeenCalledWith('pages/500')
   })
 
   it('should fall back to 500 when no error status is present', () => {
-    const handler = createErrorHandler(false)
+    const res = handleError(false, { message: 'Some unknown error', stack: 'stack' })
 
-    const error = {
-      message: 'Some unknown error',
-      stack: 'stack',
-    } as unknown as HTTPError
-
-    const req: DeepMocked<Request> = createMock<Request>({
-      originalUrl: '/somewhere',
-    })
-
-    const res: DeepMocked<Response> = createMock<Response>({
-      locals: {
-        user: { username: 'test-user' },
-      },
-      status: jest.fn(),
-      render: jest.fn(),
-      redirect: jest.fn(),
-    })
-
-    const next = jest.fn()
-
-    handler(error, req, res, next)
     expect(res.status).toHaveBeenCalledWith(500)
     expect(res.render).toHaveBeenCalledWith('pages/error')
+  })
+})
+
+describe('unmapped error status', () => {
+  const error = { status: 503, message: 'Service Unavailable', stack: 'stack' }
+
+  it('should render the service unavailable message without status or stack in production mode', () => {
+    const res = handleError(true, error)
+
+    expect(res.status).toHaveBeenCalledWith(503)
+    expect(res.render).toHaveBeenCalledWith('pages/error')
+    expect(res.locals).toEqual(
+      expect.objectContaining({
+        message: 'Sorry, the managing community payback service is unavailable. Try again later',
+        status: null,
+        stack: null,
+      }),
+    )
+  })
+
+  it('should render the error message, status and stack in dev mode', () => {
+    const res = handleError(false, error)
+
+    expect(res.status).toHaveBeenCalledWith(503)
+    expect(res.render).toHaveBeenCalledWith('pages/error')
+    expect(res.locals).toEqual(expect.objectContaining({ message: 'Service Unavailable', status: 503, stack: 'stack' }))
+  })
+})
+
+describe('401 and 403', () => {
+  it.each([401, 403])('should redirect to sign out when the status is %s', status => {
+    const res = handleError(true, { status })
+
+    expect(res.redirect).toHaveBeenCalledWith('/sign-out')
+    expect(res.render).not.toHaveBeenCalled()
   })
 })

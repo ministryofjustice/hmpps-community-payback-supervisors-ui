@@ -28,9 +28,9 @@ export default function createErrorHandler(production: boolean) {
     }
 
     res.locals.message = production
-      ? 'Something went wrong. The error has been logged. Please try again'
+      ? 'Sorry, the managing community payback service is unavailable. Try again later'
       : error.message
-    res.locals.status = errorStatus
+    res.locals.status = production ? null : errorStatus
     res.locals.stack = production ? null : error.stack
 
     res.status(errorStatus || 500)

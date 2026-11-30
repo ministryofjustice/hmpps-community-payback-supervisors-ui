@@ -1,12 +1,21 @@
 {% extends "../partials/layout.njk" %}
 
-{% set pageTitle = 'Error' %}
-{% set mainClasses = "app-container govuk-body" %}
+{% set showErrorDetails = stack or status %}
+{% set pageTitle = 'Error' if showErrorDetails else 'Sorry, the service is unavailable' %}
 
 {% block content %}
-
-  <h1>{{ message }}</h1>
-  <h2>{{ status }}</h2>
-  <pre>{{ stack }}</pre>
-
+  {% if showErrorDetails %}
+    <h1>{{ message }}</h1>
+    <h2>{{ status }}</h2>
+    <pre>{{ stack }}</pre>
+  {% else %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <h1 class="govuk-heading-l">{{ message }}</h1>
+        <p class="govuk-body">
+          Contact <a href="mailto:{{ supportEmailAddress }}">{{ supportEmailAddress }}</a>.
+        </p>
+      </div>
+    </div>
+  {% endif %}
 {% endblock %}
