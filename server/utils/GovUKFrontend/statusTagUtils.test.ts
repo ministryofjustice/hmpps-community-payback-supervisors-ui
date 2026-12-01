@@ -3,7 +3,7 @@ import StatusTagUtils from './statusTagUtils'
 
 describe('StatusTagUtils', () => {
   describe('getHtml', () => {
-    const colours = ['grey', 'red', 'yellow']
+    const colours = ['grey', 'red', 'yellow'] as const
     it.each(colours)(
       'returns a GOV.UK Frontend status tag component with the given colour and label',
       (colour: GovUkStatusTagColour) => {

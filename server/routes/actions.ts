@@ -36,11 +36,11 @@ export default function actions(router: Router): Actions {
   return {
     get: (path: string | string[], handler: RequestHandler | RequestHandler[], auditEventSpec?: AuditEventSpec) =>
       router.get(path, ...wrapHandlers(handler, auditEventSpec)),
-    post: (path: string | string[], handler: RequestHandler, auditEventSpec?: AuditEventSpec) =>
+    post: (path: string | string[], handler: RequestHandler | RequestHandler[], auditEventSpec?: AuditEventSpec) =>
       router.post(path, ...wrapHandlers(handler, auditEventSpec)),
-    put: (path: string | string[], handler: RequestHandler, auditEventSpec?: AuditEventSpec) =>
+    put: (path: string | string[], handler: RequestHandler | RequestHandler[], auditEventSpec?: AuditEventSpec) =>
       router.put(path, ...wrapHandlers(handler, auditEventSpec)),
-    patch: (path: string | string[], handler: RequestHandler, auditEventSpec?: AuditEventSpec) =>
+    patch: (path: string | string[], handler: RequestHandler | RequestHandler[], auditEventSpec?: AuditEventSpec) =>
       router.patch(path, ...wrapHandlers(handler, auditEventSpec)),
   }
 }
