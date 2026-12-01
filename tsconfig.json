@@ -11,7 +11,6 @@
     "strict": true,
     "strictNullChecks": false,
     "strictFunctionTypes": false,
-    "useUnknownInCatchVariables": false,
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "experimentalDecorators": true,

@@ -135,17 +135,26 @@ describe('errorUtils', () => {
       data: message === undefined ? {} : { message },
     })
 
-    const badRequest = (data: Partial<ErrorResponse>): SanitisedError<ErrorResponse> => ({
-      responseStatus: 400,
-      data: errorResponseFactory.build(data),
-      name: 'Bad request',
-      message: 'error message',
-    })
+    const badRequest = (data: Partial<ErrorResponse>): SanitisedError<ErrorResponse> =>
+      Object.assign(new SanitisedError(), {
+        responseStatus: 400,
+        data: errorResponseFactory.build(data),
+        name: 'Bad request',
+        message: 'error message',
+      })
 
     beforeEach(() => {
       jest.resetAllMocks()
       request = createMock<Request>()
       response = createMock<Response>()
+    })
+
+    it("rethrows the error when it's not a SanitisedError", () => {
+      const error = new Error('just a regular Error')
+
+      expect(() => catchApiValidationErrorOrPropagate(request, response, error, referer)).toThrow(error)
+      expect(request.flash).not.toHaveBeenCalled()
+      expect(response.redirect).not.toHaveBeenCalled()
     })
 
     it('flashes the message of every error and redirects to the given path', () => {
@@ -197,12 +206,12 @@ describe('errorUtils', () => {
     it.each([undefined, null])(
       'throws error when responseStatus is 400 but data is %s',
       (data?: ErrorResponse | null) => {
-        const error: SanitisedError<ErrorResponse> = {
+        const error = Object.assign(new SanitisedError<ErrorResponse>(), {
           responseStatus: 400,
           data: data as any,
           name: 'Bad request',
           message: 'error message',
-        }
+        })
 
         expect(() => catchApiValidationErrorOrPropagate(request, response, error, referer)).toThrow(error)
         expect(request.flash).not.toHaveBeenCalled()
@@ -211,12 +220,12 @@ describe('errorUtils', () => {
     )
 
     it.each([500, undefined])('throws error when responseStatus is %s', (responseStatus: number) => {
-      const error: SanitisedError<ErrorResponse> = {
+      const error = Object.assign(new SanitisedError<ErrorResponse>(), {
         responseStatus,
         data: errorResponseFactory.build({ errors: [issue('An error')], status: responseStatus }),
         name: 'error',
         message: 'error message',
-      }
+      })
 
       expect(() => catchApiValidationErrorOrPropagate(request, response, error, referer)).toThrow(error)
       expect(request.flash).not.toHaveBeenCalled()
