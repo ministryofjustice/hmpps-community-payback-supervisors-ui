@@ -50,9 +50,9 @@ export default class SessionPage extends Page {
     })
   }
 
-  shouldShowAppointmentsWithNoName() {
-    this.offenders.forEach((offender, i) => {
-      cy.get('.govuk-list li').eq(i).find('h3').should('not.contain', offender.forename)
+  shouldShowAppointmentsWithRestrictedAccess() {
+    this.offenders.forEach((_offender, i) => {
+      cy.get('.govuk-list li').eq(i).find('h3').should('contain', 'Restricted access')
     })
   }
 

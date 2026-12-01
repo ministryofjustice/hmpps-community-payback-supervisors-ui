@@ -14,7 +14,10 @@ export default class Offender {
   }
 
   private getName(offender: OffenderDto): string {
-    if (this.isLimited) {
+    if (offender.objectType === 'Limited') {
+      return 'Restricted access'
+    }
+    if (offender.objectType === 'Not_Found') {
       return ''
     }
 

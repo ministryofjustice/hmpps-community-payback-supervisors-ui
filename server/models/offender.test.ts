@@ -53,8 +53,8 @@ describe('Offender', () => {
       expect(offender.crn).toBe(offenderDto.crn)
     })
 
-    it('has empty name', () => {
-      expect(offender.name).toBe('')
+    it('has "Restricted access" as the name', () => {
+      expect(offender.name).toBe('Restricted access')
     })
   })
 
