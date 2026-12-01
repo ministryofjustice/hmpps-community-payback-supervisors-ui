@@ -105,7 +105,7 @@ describe('unmapped error status', () => {
     expect(res.render).toHaveBeenCalledWith('pages/error')
     expect(res.locals).toEqual(
       expect.objectContaining({
-        message: 'Sorry, the managing community payback service is unavailable. Try again later',
+        message: 'Sorry, the managing community payback service is unavailable. Try again later.',
         status: null,
         stack: null,
       }),
