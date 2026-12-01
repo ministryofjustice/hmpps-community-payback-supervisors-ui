@@ -10,7 +10,6 @@
     "allowJs": false,
     "strict": true,
     "strictNullChecks": false,
-    "strictFunctionTypes": false,
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "experimentalDecorators": true,
