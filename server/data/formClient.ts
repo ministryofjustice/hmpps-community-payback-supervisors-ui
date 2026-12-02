@@ -1,4 +1,4 @@
-import { asSystem, AuthenticationClient, RestClient } from '@ministryofjustice/hmpps-rest-client'
+import { asSystem, AuthenticationClient, RestClient, SanitisedError } from '@ministryofjustice/hmpps-rest-client'
 import config from '../config'
 import logger from '../../logger'
 import paths from '../paths/api'
@@ -15,7 +15,7 @@ export default class FormClient extends RestClient {
     try {
       return (await this.get({ path }, asSystem(username))) as T
     } catch (err) {
-      if (err.responseStatus === 404) {
+      if (err instanceof SanitisedError && err.responseStatus === 404) {
         return null
       }
       throw err

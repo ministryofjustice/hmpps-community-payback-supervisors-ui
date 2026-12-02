@@ -246,7 +246,7 @@ describe('EndTimePage', () => {
   })
 
   describe('updatedFormData', () => {
-    it.each(['completed', 'arrived'])('returns endTime query value', (action: AppointmentEndTimeAction) => {
+    it.each(['completed', 'arrived'] as const)('returns endTime query value', (action: AppointmentEndTimeAction) => {
       const form = appointmentOutcomeFormFactory.build()
       const page = new EndTimePage(action, formId, { time: '16:00' })
 

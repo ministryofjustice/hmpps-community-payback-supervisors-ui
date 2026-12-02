@@ -47,12 +47,13 @@ export const getApiIssueMessages = (issues: Array<ApiResponseIssue> = []): Array
 export const catchApiValidationErrorOrPropagate = (
   request: Request,
   response: Response,
-  error: SanitisedError<ErrorResponse>,
+  error: unknown,
   redirectPath: string,
 ): void => {
-  if (error.responseStatus === 400 && error.data) {
-    const errorMessages = getApiIssueMessages(error.data.errors)
-    const warningMessages = getApiIssueMessages(error.data.warnings)
+  if (error instanceof SanitisedError && error.responseStatus === 400 && error.data) {
+    const { errors, warnings } = error.data as ErrorResponse
+    const errorMessages = getApiIssueMessages(errors)
+    const warningMessages = getApiIssueMessages(warnings)
 
     if (errorMessages.length) {
       request.flash('error', errorMessages)

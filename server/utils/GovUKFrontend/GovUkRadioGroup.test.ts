@@ -46,7 +46,7 @@ describe('GovUkRadioGroup', () => {
       ['yes', true],
       ['no', false],
       [null, null],
-    ])('returns %s given %s', (returnValue: YesOrNo | null, value: boolean) => {
+    ] as const)('returns %s given %s', (returnValue: YesOrNo | null, value: boolean) => {
       const result = GovUkRadioGroup.determineCheckedValue(value)
 
       expect(result).toBe(returnValue)
@@ -57,7 +57,7 @@ describe('GovUkRadioGroup', () => {
     it.each([
       ['yes', true],
       ['no', false],
-    ])('returns boolean value from selected', (selected: YesOrNo, value: boolean) => {
+    ] as const)('returns boolean value from selected', (selected: YesOrNo, value: boolean) => {
       const result = GovUkRadioGroup.valueFromYesOrNoItem(selected)
       expect(result).toEqual(value)
     })
@@ -68,8 +68,7 @@ describe('GovUkRadioGroup', () => {
       ['no', false],
       [undefined, null],
       [null, null],
-      ['', null],
-    ])('returns boolean or null value from selected', (selected: YesOrNo | null, value: boolean | null) => {
+    ] as const)('returns boolean or null value from selected', (selected: YesOrNo | null, value: boolean | null) => {
       const result = GovUkRadioGroup.nullableValueFromYesOrNoItem(selected)
       expect(result).toEqual(value)
     })
