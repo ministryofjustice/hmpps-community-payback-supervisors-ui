@@ -1,6 +1,6 @@
 {% extends "./layout.njk" %}
 
-{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+{% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
 {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
 
 {% set pageTitle = 'Add notes' %}
@@ -14,10 +14,11 @@
 
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
-          {{ govukTextarea({
+          {{ govukCharacterCount({
             name: "notes",
             id: "notes",
             errorMessage: errors.notes,
+            maxlength: 4000,
             value: notes,
             hint: {
               text: "Write clearly and concisely. Include any practical
