@@ -5,6 +5,7 @@ import HomePage from '../pages/homePage'
 export default async (page: Page, user: { username: string; password: string }): Promise<HomePage> => {
   const homePage = new HomePage(page)
   await homePage.visit()
+  await page.getByRole('link', { name: 'Sign in with a' }).click()
   await page.getByLabel('Username').fill(user.username)
 
   // Don't enter password via user input to prevent it being logged in the report
