@@ -24,6 +24,7 @@ export type AppointmentDto = {
      * The NDelius Appointment ID
      */
     id: number;
+    lastUpdatedBy: string;
     minutesCredited?: number | null;
     notes?: string | null;
     offender: (OffenderFullDto | OffenderLimitedDto | OffenderNotFoundDto);

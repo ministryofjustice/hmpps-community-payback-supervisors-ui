@@ -7,6 +7,7 @@ export type AdjustmentDto = {
     date: string;
     deliusId: number;
     id?: string | null;
+    lastUpdatedBy?: string | null;
     reason: string;
     reasonCode: string;
 };
