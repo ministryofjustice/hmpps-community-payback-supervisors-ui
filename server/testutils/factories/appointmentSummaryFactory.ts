@@ -21,4 +21,5 @@ export default Factory.define<AppointmentSummaryDto>(() => ({
   projectTypeName: faker.commerce.department(),
   projectTypeCode: faker.string.alphanumeric(8),
   adjustments: adjustmentFactory.buildList(3),
+  lastUpdatedBy: faker.person.fullName(),
 }))
