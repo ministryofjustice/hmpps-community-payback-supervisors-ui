@@ -28,6 +28,7 @@ export default Factory.define<AppointmentDto>(() => ({
   supervisorOfficerName: faker.string.alpha(10),
   notes: faker.string.alpha(30),
   sensitive: faker.datatype.boolean(),
+  lastUpdatedBy: faker.person.fullName(),
   alertActive: faker.datatype.boolean(),
   adjustments: adjustmentFactory.buildList(3),
 }))
