@@ -129,13 +129,13 @@ npm run test:e2e:local
 
 ## Managing dependencies
 
-This app uses [hmpps-npm-script-allowlist](https://github.com/ministryofjustice/hmpps-typescript-lib/tree/main/packages/npm-script-allowlist) to restrict pre/post install scripts to help mitigate supply-chain attacks using this vector. Any `npm ci` that you would normally execute or put in scripts, should be replaced by `npm run setup` which ensures the allowlist checks are run.
+Pre and post install scripts are disabled by default with npm 12 and above to help mitigate supply-chain attacks using this vector.
 
-This library forbids these scripts to run as part of `npm install`. If the library you are installing depends on them, you will need to run `npm run setup` afterward and then go through any warnings and check any scripts it needs.
+Scripts are specifically allowed or forbidden within the `allowScripts` property in the project's [package.json](package.json). Running `npm i` or `npm ci` will alert you to a missing setting for a new package or a package update.
 
-If a change to the allow list configuration is required (as prompted when running `npm run setup`), follow the [guidance in the package README](https://github.com/ministryofjustice/hmpps-typescript-lib/tree/main/packages/npm-script-allowlist#how-can-i-tell-whether-a-script-is-safe-to-allowforbid) on how to investigate whether scripts should be allowed or forbidden.
+If a change to the `allowScripts` configuration is required you must determine whether it is really needed for the dependency to function as expected before allowing or disallowing.
 
-If you're unsure about whether a script should be allowed, ask in the #typescript channel on Slack.
+If you're unsure about whether a script is required, refer to commonly used packages in the [HMPPS Typescript template](https://github.com/ministryofjustice/hmpps-template-typescript/) or ask in the #typescript channel on Slack.
 
 ## Change log
 
