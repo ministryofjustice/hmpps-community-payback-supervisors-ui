@@ -16,6 +16,7 @@ import AttendanceOutcomePage from '../../../pages/appointments/update/attendance
 import providerSummaryFactory from '../../../../server/testutils/factories/providerSummaryFactory'
 import providerTeamSummaryFactory from '../../../../server/testutils/factories/providerTeamSummaryFactory'
 import Utils from '../../../utils'
+import ConfirmCompletedPage from '../../../pages/appointments/update/confirm/confirmCompletedPage'
 
 //  Scenario: Showing the offender details
 //    Given I am on the check answers page for an appointment
@@ -54,6 +55,13 @@ import Utils from '../../../utils'
 //    Given that I'm on the review page
 //    And the API returns warnings on submit
 //    Then I remain on the review page with the warnings showing
+
+//  Scenario: Confirming warnings from the API
+//    Given that I'm on the review page
+//    And the API returns a warning on submit
+//    Then I remain on the review page with the warning showing
+//    When I confirm and continue
+//    Then I see the success page
 
 context('Review', () => {
   const formId = 'some-form'
@@ -243,6 +251,36 @@ context('Review', () => {
       const page = Page.verifyOnPage(ReviewPage)
       page.shouldShowWarning('First warning')
       page.shouldShowWarning('Second warning')
+    })
+
+    // Scenario: Confirming warnings from the API
+    it('Submits the attendance when the warnings are confirmed', () => {
+      // Given that I'm on the review page
+      const reviewPage = Page.verifyOnPage(ReviewPage, appointment, 'completed')
+      reviewPage.alertPractitionerQuestion.checkOptionWithValue('yes')
+
+      // And the API returns a warning on submit
+      cy.task('stubUpdateAppointmentOutcomeWithError', {
+        appointment,
+        warnings: [
+          {
+            field: '$..["startTime", "endTime", "penaltyMinutes"]',
+            code: 'CREDITED_TIME_EXCEEDS_REMAINING_REQUIREMENT_TIME',
+            data: { timeToCredit: 'PT8H', remainingRequirementTime: 'PT2H' },
+          },
+        ],
+      })
+      reviewPage.clickConfirm()
+
+      // Then I remain on the review page with the warning showing
+      Page.verifyOnPage(ReviewPage).shouldShowWarning('You have entered more hours than are remaining')
+
+      // When I confirm and continue
+      cy.task('stubUpdateAppointmentOutcome', { appointment, confirmWarnings: true })
+      reviewPage.clickConfirm('Confirm and continue')
+
+      // Then I see the success page
+      Page.verifyOnPage(ConfirmCompletedPage, appointment)
     })
   })
 })

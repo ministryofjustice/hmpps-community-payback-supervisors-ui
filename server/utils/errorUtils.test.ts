@@ -190,6 +190,44 @@ describe('errorUtils', () => {
       expect(response.redirect).toHaveBeenCalledWith(referer)
     })
 
+    describe('with warning codes to show as errors', () => {
+      const excessHoursWarning: ApiResponseIssue = {
+        field: '',
+        code: 'CREDITED_TIME_EXCEEDS_REMAINING_REQUIREMENT_TIME',
+        data: { timeToCredit: 'PT8H', remainingRequirementTime: 'PT2H' },
+      }
+      const options = { warningCodesAsErrors: ['CREDITED_TIME_EXCEEDS_REMAINING_REQUIREMENT_TIME'] }
+
+      it('flashes a matching warning as an error', () => {
+        const error = badRequest({ warnings: [excessHoursWarning, issue('Another warning')] })
+
+        catchApiValidationErrorOrPropagate(request, response, error, referer, options)
+
+        expect(request.flash).toHaveBeenCalledTimes(1)
+        expect(request.flash).toHaveBeenCalledWith('error', ['You have entered more hours than are remaining'])
+        expect(response.redirect).toHaveBeenCalledWith(referer)
+      })
+
+      it('flashes a matching warning alongside any errors', () => {
+        const error = badRequest({ errors: [issue('An error')], warnings: [excessHoursWarning] })
+
+        catchApiValidationErrorOrPropagate(request, response, error, referer, options)
+
+        expect(request.flash).toHaveBeenCalledWith('error', [
+          'An error',
+          'You have entered more hours than are remaining',
+        ])
+      })
+
+      it('flashes warnings that do not match as warnings', () => {
+        const error = badRequest({ warnings: [issue('A warning')] })
+
+        catchApiValidationErrorOrPropagate(request, response, error, referer, options)
+
+        expect(request.flash).toHaveBeenCalledWith('warning', ['A warning'])
+      })
+    })
+
     it('flashes the message of every warning when there are no errors', () => {
       const error = badRequest({ errors: [], warnings: [issue('First warning'), issue('Second warning')] })
 

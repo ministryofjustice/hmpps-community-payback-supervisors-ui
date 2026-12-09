@@ -9,6 +9,10 @@
 {% set pageTitle = 'Check your answers' %}
 {% set formButtonText = "Confirm" %}
 
+{% if warningMessages | length %}
+  {% set formButtonText = "Confirm and continue" %}
+{% endif %}
+
 {% block formContent %}
 
 {% if errorList | length %}
@@ -41,6 +45,8 @@
       "data-testid": "warning-alert"
     }
   }) }}
+
+  <input type="hidden" name="confirmWarnings" value="true">
 {% endif %}
 
 <h2 class="govuk-heading-l">
