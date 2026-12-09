@@ -10,6 +10,7 @@ import {
   generateErrorSummary,
   generateErrorTextList,
   getErrorStatus,
+  hasConfirmedWarnings,
 } from './errorUtils'
 import type { Request, Response } from 'express'
 import { ApiResponseIssue, ErrorResponse } from '../@types/shared'
@@ -122,6 +123,17 @@ describe('errorUtils', () => {
 
     it.each([undefined, []])('returns an empty array when issues are %s', (issues?: Array<ApiResponseIssue>) => {
       expect(getApiIssueMessages(issues)).toEqual([])
+    })
+  })
+
+  describe('hasConfirmedWarnings', () => {
+    it.each([
+      [{ confirmWarnings: 'true' }, true],
+      [{ confirmWarnings: 'false' }, false],
+      [{}, false],
+      [undefined, false],
+    ])('returns the confirmed state for body %j', (body, expected) => {
+      expect(hasConfirmedWarnings(createMock<Request>({ body }))).toBe(expected)
     })
   })
 

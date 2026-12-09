@@ -38,6 +38,7 @@ export interface AppointmentParams {
 export interface SaveAppointmentRequest extends BaseRequest {
   projectCode: string
   data: UpdateAppointmentOutcomeDto
+  confirmWarnings?: boolean
 }
 
 export interface LinkItem {

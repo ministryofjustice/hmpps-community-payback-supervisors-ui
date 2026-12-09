@@ -1,4 +1,4 @@
-import idempotencyKey from './restClientUtils'
+import idempotencyKey, { confirmWarningsQuery } from './restClientUtils'
 
 describe('idempotencyKey', () => {
   it('should return a record with the correct key and value', () => {
@@ -15,5 +15,15 @@ describe('idempotencyKey', () => {
     testCases.forEach(({ group, key, expectedHeaderValue }) => {
       expect(idempotencyKey(group, key)).toEqual({ 'Idempotency-Key': expectedHeaderValue })
     })
+  })
+})
+
+describe('confirmWarningsQuery', () => {
+  it('returns the confirmWarnings query when warnings are confirmed', () => {
+    expect(confirmWarningsQuery(true)).toEqual({ confirmWarnings: true })
+  })
+
+  it.each([false, undefined])('returns undefined when confirmWarnings is %s', confirmWarnings => {
+    expect(confirmWarningsQuery(confirmWarnings)).toBeUndefined()
   })
 })

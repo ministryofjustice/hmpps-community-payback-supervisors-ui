@@ -44,6 +44,8 @@ export const generateErrorTextList = (errorMessages?: Array<string> | undefined)
 
 export const getApiIssueMessages = (issues: Array<ApiResponseIssue> = []): Array<string> => issues.map(apiIssueMessage)
 
+export const hasConfirmedWarnings = (request: Request): boolean => request.body?.confirmWarnings === 'true'
+
 export const catchApiValidationErrorOrPropagate = (
   request: Request,
   response: Response,
