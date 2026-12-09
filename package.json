@@ -29,11 +29,11 @@
     "test:e2e:local:ui": "script/generate-e2e-env.sh && npm run test:e2e:local -- --ui",
     "clean": "rm -rf dist test_results",
     "rebuild": "npm run clean && npm i && npm run build",
-    "setup": "npm ci && hmpps-npm-script-run-allowlist"
+    "setup": "npm ci"
   },
   "engines": {
     "node": "^26",
-    "npm": "^11"
+    "npm": "^12"
   },
   "dependencies": {
     "@golevelup/ts-jest": "^3.0.0",
@@ -75,7 +75,6 @@
     "@faker-js/faker": "^10.6.0",
     "@jgoz/esbuild-plugin-typecheck": "^5.0.0",
     "@ministryofjustice/eslint-config-hmpps": "^1.0.4",
-    "@ministryofjustice/hmpps-npm-script-allowlist": "0.1.0",
     "@ministryofjustice/hmpps-precommit-hooks": "^3.1.0",
     "@ministryofjustice/hmpps-probation-integration-e2e-tests": "1.339.0",
     "@playwright/test": "1.65.1",
@@ -127,5 +126,12 @@
     "@opentelemetry/core": "3.1.1",
     "tar": "8.0.4",
     "glob": "15.0.0"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "cypress@16.5.0": true,
+    "dtrace-provider@0.8.8": false,
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true
   }
 }
