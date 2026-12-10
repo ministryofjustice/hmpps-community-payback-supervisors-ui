@@ -58,7 +58,8 @@ describe('AppointmentShowDetailsPage', () => {
         jest.spyOn(AppointmentUtils, 'buildStatusTag').mockReturnValue(statusTagHtml)
 
         const page = new AppointmentShowDetailsPage()
-        const result = page.viewData(appointment, null, unpaidWorkHoursItems)
+        const otherRequirementsText = 'There is 1 other requirement remaining (20 hours)'
+        const result = page.viewData(appointment, null, unpaidWorkHoursItems, otherRequirementsText)
         const { projectCode, date, id } = appointment
         expect(result).toEqual({
           pickupDetails: [],
@@ -79,6 +80,7 @@ describe('AppointmentShowDetailsPage', () => {
           statusTagHtml,
           canBeUpdated: true,
           unpaidWorkHoursItems,
+          otherRequirementsText,
         })
       })
     })
@@ -134,7 +136,8 @@ describe('AppointmentShowDetailsPage', () => {
         jest.spyOn(LocationUtils, 'locationToString').mockReturnValue(location)
 
         const page = new AppointmentShowDetailsPage()
-        const result = page.viewData(appointment, null, unpaidWorkHoursItems)
+        const otherRequirementsText = 'There is 1 other requirement remaining (20 hours)'
+        const result = page.viewData(appointment, null, unpaidWorkHoursItems, otherRequirementsText)
         const { projectCode, date, id } = appointment
         expect(result).toEqual({
           pickupDetails: [
@@ -158,6 +161,7 @@ describe('AppointmentShowDetailsPage', () => {
           statusTagHtml,
           canBeUpdated: true,
           unpaidWorkHoursItems,
+          otherRequirementsText,
         })
       })
     })
