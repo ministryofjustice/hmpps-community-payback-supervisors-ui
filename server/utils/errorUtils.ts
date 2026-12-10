@@ -2,6 +2,7 @@ import { SanitisedError } from '@ministryofjustice/hmpps-rest-client'
 import { HTTPError } from 'superagent'
 import type { Request, Response } from 'express'
 import { ApiResponseIssue, ErrorResponse } from '../@types/shared'
+import apiIssueMessage from './apiIssueMessages'
 
 type ValidationError = {
   [key: string]: { text: string }
@@ -41,8 +42,7 @@ export const errorHasStatus = (error: HTTPError | SanitisedError, status: number
 export const generateErrorTextList = (errorMessages?: Array<string> | undefined) =>
   errorMessages?.length > 0 ? errorMessages.map((error: string) => ({ text: error })) : undefined
 
-export const getApiIssueMessages = (issues: Array<ApiResponseIssue> = []): Array<string> =>
-  issues.map(issue => issue.data?.message).filter(Boolean)
+export const getApiIssueMessages = (issues: Array<ApiResponseIssue> = []): Array<string> => issues.map(apiIssueMessage)
 
 export const catchApiValidationErrorOrPropagate = (
   request: Request,

@@ -108,15 +108,16 @@ describe('errorUtils', () => {
       expect(getApiIssueMessages(issues)).toEqual(['First message', 'Second message'])
     })
 
-    it('ignores issues without a message', () => {
+    it('builds a message from the code of issues without a message', () => {
       const issues: Array<ApiResponseIssue> = [
-        { field: '', code: 'NO_DATA', data: undefined },
-        { field: '', code: 'NO_MESSAGE', data: { startTime: '09:00' } },
-        { field: '', code: 'EMPTY_MESSAGE', data: { message: '' } },
-        { field: '', code: 'MESSAGE', data: { message: 'A message' } },
+        { field: '', code: 'NOTES_TOO_LONG', data: undefined },
+        { field: '', code: 'CREDITED_TIME_EXCEEDS_REMAINING_REQUIREMENT_TIME', data: { timeToCredit: 'PT2H' } },
       ]
 
-      expect(getApiIssueMessages(issues)).toEqual(['A message'])
+      expect(getApiIssueMessages(issues)).toEqual([
+        'Notes must be fewer than 4000 characters',
+        'You have entered more hours than are remaining',
+      ])
     })
 
     it.each([undefined, []])('returns an empty array when issues are %s', (issues?: Array<ApiResponseIssue>) => {
@@ -187,12 +188,15 @@ describe('errorUtils', () => {
       expect(response.redirect).toHaveBeenCalledWith(referer)
     })
 
-    it('throws error when responseStatus is 400 but no error or warning has a message, even if there is a userMessage', () => {
-      const error = badRequest({ errors: [issue()], warnings: [issue()], userMessage: 'Some error' })
+    it('flashes messages built from the issue codes when the issues have no message', () => {
+      const error = badRequest({
+        warnings: [{ field: '', code: 'CREDITED_TIME_EXCEEDS_REMAINING_REQUIREMENT_TIME', data: {} }],
+      })
 
-      expect(() => catchApiValidationErrorOrPropagate(request, response, error, referer)).toThrow(error)
-      expect(request.flash).not.toHaveBeenCalled()
-      expect(response.redirect).not.toHaveBeenCalled()
+      catchApiValidationErrorOrPropagate(request, response, error, referer)
+
+      expect(request.flash).toHaveBeenCalledWith('warning', ['You have entered more hours than are remaining'])
+      expect(response.redirect).toHaveBeenCalledWith(referer)
     })
 
     it('throws error when responseStatus is 400 but there are no errors or warnings', () => {

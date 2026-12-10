@@ -45,6 +45,11 @@ import Utils from '../../../utils'
 //    And the API returns several errors on submit
 //    Then I remain on the review page with every error showing
 
+//  Scenario: Validation errors from the API without a message
+//    Given that I'm on the review page
+//    And the API returns a validation error code without a message on submit
+//    Then I remain on the review page with a message built from the error code
+
 //  Scenario: Warnings from the API
 //    Given that I'm on the review page
 //    And the API returns warnings on submit
@@ -192,6 +197,29 @@ context('Review', () => {
       const page = Page.verifyOnPage(ReviewPage)
       page.shouldShowAPIError('First error')
       page.shouldShowAPIError('Second error')
+    })
+
+    // Scenario: Validation errors from the API without a message
+    it('Shows a message built from the error code when the API does not provide one', () => {
+      // Given that I'm on the review page
+      const reviewPage = Page.verifyOnPage(ReviewPage, appointment, 'completed')
+      reviewPage.alertPractitionerQuestion.checkOptionWithValue('yes')
+
+      // And the API returns a validation error code without a message on submit
+      cy.task('stubUpdateAppointmentOutcomeWithError', {
+        appointment,
+        errors: [
+          {
+            field: '$.endTime',
+            code: 'END_TIME_NOT_AFTER_START_TIME',
+            data: { startTime: '13:00:00', endTime: '12:00:00' },
+          },
+        ],
+      })
+      reviewPage.clickConfirm()
+
+      // Then I remain on the review page with a message built from the error code
+      Page.verifyOnPage(ReviewPage).shouldShowAPIError('End time 12:00 must be after start time 13:00')
     })
   })
 
