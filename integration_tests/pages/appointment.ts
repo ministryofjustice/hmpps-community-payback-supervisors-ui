@@ -87,4 +87,12 @@ export default class AppointmentPage extends Page {
     this.hoursOrdered.notExist()
     this.hoursCredited.notExist()
   }
+
+  shouldShowOtherRequirementsText(text: string) {
+    cy.get('.govuk-inset-text').should('contain.text', text)
+  }
+
+  shouldNotShowOtherRequirementsText() {
+    cy.get('.govuk-inset-text').should('not.exist')
+  }
 }

@@ -3,6 +3,7 @@
 {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
 {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
 {% from "../partials/hours-cards.njk" import hoursCards %}
 
 {% set pageTitle = 'View person details' %}
@@ -38,6 +39,10 @@
 
   {% if unpaidWorkHoursItems %}
     {{ hoursCards(unpaidWorkHoursItems) }}
+
+    {% if otherRequirementsText %}
+      {{ govukInsetText({ text: otherRequirementsText, classes: "govuk-!-margin-0 guidance-panel" }) }}
+    {% endif %}
   {% endif %}
 
   <h2>Appointment details</h2>

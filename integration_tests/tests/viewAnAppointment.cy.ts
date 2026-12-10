@@ -98,6 +98,34 @@ context('viewAnAppointment', () => {
     appointmentPage.shouldShowOffenderDetails(appointment.offender)
     appointmentPage.shouldShowStatus('Scheduled')
     appointmentPage.shouldShowTimeComponents()
+
+    // And I should not see any other requirements
+    appointmentPage.shouldNotShowOtherRequirementsText()
+  })
+
+  //  Scenario: viewing an appointment for a person with other requirements
+  it('Viewing an appointment for a person with other requirements', () => {
+    // Given I am logged in
+    cy.signIn()
+
+    //  When I visit an appointment page for a person with other requirements
+    const appointment = appointmentFactory.build({ pickUpData: pickupDataFactory.build({ time: '09:00' }) })
+    cy.task('stubFindAppointment', { appointment })
+
+    const caseDetailsSummary = caseDetailsFactory.build({
+      offender: appointment.offender,
+      unpaidWorkDetails: [
+        unpaidWorkDetailsFactory.build({ eventNumber: appointment.deliusEventNumber, remainingMinutes: 720 }),
+        unpaidWorkDetailsFactory.build({ eventNumber: appointment.deliusEventNumber + 1, remainingMinutes: 1200 }),
+        unpaidWorkDetailsFactory.build({ eventNumber: appointment.deliusEventNumber + 2, remainingMinutes: 1230 }),
+      ],
+    })
+    cy.task('stubGetOffenderSummary', { caseDetailsSummary })
+
+    const appointmentPage = AppointmentPage.visit(appointment)
+
+    // Then I should see the total hours remaining across the other requirements
+    appointmentPage.shouldShowOtherRequirementsText('There are 2 other requirements remaining (40 hours 30 minutes)')
   })
 
   //  Scenario: navigating back to the session page
