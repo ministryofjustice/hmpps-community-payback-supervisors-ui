@@ -23,4 +23,47 @@ describe('UnpaidWorkUtils', () => {
       })
     })
   })
+
+  describe('otherRequirementsText', () => {
+    const currentEventNumber = 1
+
+    it('returns undefined when there are no requirements', () => {
+      expect(UnpaidWorkUtils.otherRequirementsText([], currentEventNumber)).toBeUndefined()
+    })
+
+    it('returns undefined when the only requirement is the current one', () => {
+      const current = unpaidWorkDetailsFactory.build({ eventNumber: currentEventNumber, remainingMinutes: 720 })
+
+      expect(UnpaidWorkUtils.otherRequirementsText([current], currentEventNumber)).toBeUndefined()
+    })
+
+    it('returns singular text with the remaining hours when there is one other requirement', () => {
+      const current = unpaidWorkDetailsFactory.build({ eventNumber: currentEventNumber, remainingMinutes: 720 })
+      const other = unpaidWorkDetailsFactory.build({ eventNumber: 2, remainingMinutes: 16583 })
+
+      expect(UnpaidWorkUtils.otherRequirementsText([current, other], currentEventNumber)).toEqual(
+        'There is 1 other requirement remaining (276 hours 23 minutes)',
+      )
+    })
+
+    it('returns plural text with the total remaining hours when there are multiple other requirements', () => {
+      const current = unpaidWorkDetailsFactory.build({ eventNumber: currentEventNumber, remainingMinutes: 720 })
+      const other1 = unpaidWorkDetailsFactory.build({ eventNumber: 2, remainingMinutes: 1200 })
+      const other2 = unpaidWorkDetailsFactory.build({ eventNumber: 3, remainingMinutes: 1200 })
+
+      expect(UnpaidWorkUtils.otherRequirementsText([current, other1, other2], currentEventNumber)).toEqual(
+        'There are 2 other requirements remaining (40 hours)',
+      )
+    })
+
+    it('excludes other requirements with no remaining minutes', () => {
+      const current = unpaidWorkDetailsFactory.build({ eventNumber: currentEventNumber, remainingMinutes: 720 })
+      const other = unpaidWorkDetailsFactory.build({ eventNumber: 2, remainingMinutes: 90 })
+      const completed = unpaidWorkDetailsFactory.build({ eventNumber: 3, remainingMinutes: 0 })
+
+      expect(UnpaidWorkUtils.otherRequirementsText([current, other, completed], currentEventNumber)).toEqual(
+        'There is 1 other requirement remaining (1 hour 30 minutes)',
+      )
+    })
+  })
 })

@@ -18,6 +18,7 @@ interface ViewData {
   pickupDetails: Array<GovUkSummaryListItem>
   canBeUpdated: boolean
   unpaidWorkHoursItems: unpaidWorkItem[]
+  otherRequirementsText?: string
 }
 
 export default class AppointmentShowDetailsPage {
@@ -25,6 +26,7 @@ export default class AppointmentShowDetailsPage {
     appointment: AppointmentDto,
     contactOutcome: ContactOutcomeDto,
     unpaidWorkHoursItems: unpaidWorkItem[],
+    otherRequirementsText?: string,
   ): ViewData {
     return {
       offender: new Offender(appointment.offender),
@@ -36,6 +38,7 @@ export default class AppointmentShowDetailsPage {
       pickupDetails: this.pickupDetails(appointment),
       canBeUpdated: this.appointmentIsInThePast(appointment),
       unpaidWorkHoursItems,
+      otherRequirementsText,
     }
   }
 

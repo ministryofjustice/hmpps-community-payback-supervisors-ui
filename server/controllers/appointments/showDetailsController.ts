@@ -35,10 +35,11 @@ export default class ShowDetailsController {
       const unpaidWorkDetails = offenderSummary.unpaidWorkDetails?.find(
         detail => detail.eventNumber === appointment.deliusEventNumber,
       )
-      const unpaidWorkHoursItems =
-        config.featureFlags.displayHoursDetailsEnabled && unpaidWorkDetails
-          ? UnpaidWorkUtils.unpaidWorkHoursCardList(unpaidWorkDetails)
-          : null
+      const showHoursDetails = config.featureFlags.displayHoursDetailsEnabled && unpaidWorkDetails
+      const unpaidWorkHoursItems = showHoursDetails ? UnpaidWorkUtils.unpaidWorkHoursCardList(unpaidWorkDetails) : null
+      const otherRequirementsText = showHoursDetails
+        ? UnpaidWorkUtils.otherRequirementsText(offenderSummary.unpaidWorkDetails, appointment.deliusEventNumber)
+        : undefined
 
       setCrnAuditSubject(res, appointment.offender.crn)
 
@@ -48,7 +49,10 @@ export default class ShowDetailsController {
 
       const page = new AppointmentShowDetailsPage()
 
-      res.render('appointments/show', page.viewData(appointment, contactOutcome, unpaidWorkHoursItems))
+      res.render(
+        'appointments/show',
+        page.viewData(appointment, contactOutcome, unpaidWorkHoursItems, otherRequirementsText),
+      )
     }
   }
 }

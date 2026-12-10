@@ -20,6 +20,26 @@ export default class UnpaidWorkUtils {
     }
   }
 
+  static otherRequirementsText(
+    unpaidWorkDetails: CommonUnpaidWorkDetailsDto[],
+    currentEventNumber: number,
+  ): string | undefined {
+    const otherRequirements = unpaidWorkDetails.filter(
+      detail => detail.eventNumber !== currentEventNumber && detail.remainingMinutes > 0,
+    )
+
+    if (otherRequirements.length === 0) {
+      return undefined
+    }
+
+    const totalRemainingMinutes = otherRequirements.reduce((total, detail) => total + detail.remainingMinutes, 0)
+    const totalHoursRemaining = DateTimeFormats.totalMinutesToHumanReadableHoursAndMinutes(totalRemainingMinutes)
+
+    return otherRequirements.length === 1
+      ? `There is 1 other requirement remaining (${totalHoursRemaining})`
+      : `There are ${otherRequirements.length} other requirements remaining (${totalHoursRemaining})`
+  }
+
   static unpaidWorkHoursCardList(
     unpaidWorkDetails: CommonUnpaidWorkDetailsDto,
   ): Array<{ key: string; value: string; containerClassList: string; cardClassList?: string }> {

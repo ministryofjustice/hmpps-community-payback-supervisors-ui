@@ -7,6 +7,8 @@ import AppointmentShowDetailsPage from '../../pages/appointments/appointmentShow
 import ReferenceDataService from '../../services/referenceDataService'
 import OffenderService from '../../services/offenderService'
 import caseDetailsFactory from '../../testutils/factories/caseDetailsFactory'
+import unpaidWorkDetailsFactory from '../../testutils/factories/unpaidWorkDetailsFactory'
+import config from '../../config'
 
 jest.mock('../../pages/appointments/appointmentShowDetailsPage')
 
@@ -55,6 +57,36 @@ describe('ShowDetailsController', () => {
         subjectId: appointment.offender.crn,
       })
       expect(response.render).toHaveBeenCalledWith('appointments/show', viewData)
+    })
+
+    it('passes the other requirements text to the page', async () => {
+      jest.replaceProperty(config, 'featureFlags', { ...config.featureFlags, displayHoursDetailsEnabled: true })
+
+      const viewData = jest.fn().mockReturnValue({})
+      appointmentDetailsPageMock.mockImplementation(() => ({ viewData }))
+
+      const appointment = appointmentFactory.build({ deliusEventNumber: 1, contactOutcomeCode: undefined })
+      appointmentService.getAppointment.mockResolvedValue(appointment)
+
+      const caseDetails = caseDetailsFactory.build({
+        offender: appointment.offender,
+        unpaidWorkDetails: [
+          unpaidWorkDetailsFactory.build({ eventNumber: 1, remainingMinutes: 720 }),
+          unpaidWorkDetailsFactory.build({ eventNumber: 2, remainingMinutes: 1200 }),
+          unpaidWorkDetailsFactory.build({ eventNumber: 3, remainingMinutes: 1200 }),
+        ],
+      })
+      offenderService.getOffenderSummary.mockResolvedValue(caseDetails)
+
+      const requestHandler = showDetailsController.show()
+      await requestHandler(request, createMock<Response>(), next)
+
+      expect(viewData).toHaveBeenCalledWith(
+        appointment,
+        undefined,
+        expect.any(Array),
+        'There are 2 other requirements remaining (40 hours)',
+      )
     })
   })
 })
