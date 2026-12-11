@@ -8,6 +8,8 @@ import { SessionIndexPageInput } from '../@types/user-defined'
 import { generateErrorSummary } from '../utils/errorUtils'
 import { pluralise } from '../utils/utils'
 import { SessionSummaryDto } from '../@types/shared'
+import DateTimeFormats from '../utils/dateTimeUtils'
+import MojDateInput from '../forms/mojDateInput'
 
 export default class indexController {
   constructor(
@@ -69,6 +71,9 @@ export default class indexController {
 
       const sessions = this.buildSessionItems(sessionResponse)
 
+      const title =
+        sessions.length === 0 ? 'No sessions' : `${sessions.length} ${pluralise('session', sessions.length)}`
+
       return res.render('pages/index', {
         form: {
           ...indexPage.items(),
@@ -79,6 +84,10 @@ export default class indexController {
         searchPath: paths.sessions.search({}),
         showNoResultsMessage: sessions.length === 0,
         sessions,
+        heading: {
+          title,
+          description: DateTimeFormats.isoDateToUIDate(MojDateInput.toIsoDate(date.toString())),
+        },
       })
     }
   }

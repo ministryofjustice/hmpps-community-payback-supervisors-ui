@@ -8,6 +8,7 @@ import ProviderService from '../services/providerService'
 import providerSummaryFactory from '../testutils/factories/providerSummaryFactory'
 import GovUkSelectInput from '../forms/GovUkSelectInput'
 import * as Utils from '../utils/utils'
+import DateTimeFormats from '../utils/dateTimeUtils'
 
 describe('IndexController', () => {
   const next: DeepMocked<NextFunction> = createMock<NextFunction>({})
@@ -63,6 +64,7 @@ describe('IndexController', () => {
       const response = createMock<Response>({ locals: { user: { username: 'supervisor1' } } })
 
       jest.spyOn(Utils, 'pluralise').mockReturnValue('people')
+      jest.spyOn(DateTimeFormats, 'isoDateToUIDate').mockReturnValue('17 May 2024')
 
       const requestHandler = indexController.search()
       await requestHandler(req, response, next)
@@ -91,6 +93,7 @@ describe('IndexController', () => {
       ]
 
       expect(Utils.pluralise).toHaveBeenCalledWith('person', 2)
+      expect(Utils.pluralise).toHaveBeenCalledWith('session', 2)
 
       expect(sessionService.getFilteredSessions).toHaveBeenCalledWith('supervisor1', 'TEAM1', '17/5/2024')
       expect(response.render).toHaveBeenCalledWith('pages/index', {
@@ -103,6 +106,10 @@ describe('IndexController', () => {
         searchPath: paths.sessions.search({}),
         sessions,
         showNoResultsMessage: false,
+        heading: {
+          title: '2 people',
+          description: '17 May 2024',
+        },
       })
     })
   })
