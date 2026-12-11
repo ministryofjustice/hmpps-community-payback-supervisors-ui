@@ -3,22 +3,28 @@
 {% extends "../partials/layout.njk" %}
 {% from "../partials/teamFilter/index.njk" import teamFilter %}
 {% from "govuk/components/task-list/macro.njk" import govukTaskList %}
-
-
 {% from "govuk/components/button/macro.njk" import govukButton %}
 
-{% set pageTitle = 'Home' %}
 {% set mainClasses = "app-container govuk-body" %}
+
+{% if sessionsFiltersEnabled %}
+  {% set title = 'Find a group session' %}
+{% else %}
+  {% set title = 'Next session' | pluralise(sessions.?length) %}
+{% endif %}
+
+{% if heading %}
+  {% set pageTitle = heading.title + ' - ' + title %}
+{% else %}
+  {% set pageTitle = title %}
+{% endif %}
+
 
 {% block content %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      {% if sessionsFiltersEnabled %}
-        <h1 class="govuk-heading-xl">Find a group session</h1>
-      {% else %}
-        <h1 class="govuk-heading-xl">{{ 'Next session' | pluralise(sessions.?length)}}</h1>
-      {% endif %}
+        <h1 class="govuk-heading-xl">{{ title }}</h1>
     </div>
   </div>
 
@@ -48,6 +54,12 @@
     </div>
   {% endif %}
 
+  {% if heading %}
+    <span class="govuk-caption-l">{{ heading.description }}</span>
+    <h2 class="govuk-heading-l"> {{ heading.title }} </h2>
+
+  {% endif %}
+
   {% if sessions | length %}
     {{ govukTaskList({
       attributes: { "data-cy": "session-details" },
@@ -56,8 +68,6 @@
   {% endif %}
 
   {% if showNoResultsMessage %}
-    <h2>No results found</h2>
-
     <p>There are no results that match your search. Try searching again using different search criteria.</p>
   {% endif %}
 

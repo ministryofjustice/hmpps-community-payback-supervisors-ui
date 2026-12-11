@@ -108,6 +108,7 @@ describe('IndexController', () => {
       const response = createMock<Response>({ locals: { user: { username: 'supervisor1' } } })
 
       jest.spyOn(Utils, 'pluralise').mockReturnValue('people')
+      jest.spyOn(DateTimeFormats, 'isoDateToUIDate').mockReturnValue('17 May 2024')
 
       const requestHandler = indexController.search()
       await requestHandler(req, response, next)
@@ -149,6 +150,10 @@ describe('IndexController', () => {
         sessions,
         showNoResultsMessage: false,
         sessionsFiltersEnabled: true,
+        heading: {
+          title: '2 people',
+          description: '17 May 2024',
+        },
       })
     })
   })
