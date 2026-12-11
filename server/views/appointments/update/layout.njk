@@ -46,7 +46,7 @@
 
       {% block beforeForm %}{% endblock %}
 
-      <form action="{{ updatePath }}" method="post">
+      <form novalidate action="{{ updatePath }}" method="post">
         <input type="hidden" name="_csrf" value="{{ csrfToken }}">
         {% block formContent %}
         {% endblock %}
