@@ -7,6 +7,7 @@ export type { AdjustmentDto } from './models/AdjustmentDto';
 export type { AdjustmentReasonDto } from './models/AdjustmentReasonDto';
 export type { AdjustmentReasonsDto } from './models/AdjustmentReasonsDto';
 export type { ApiResponseIssue } from './models/ApiResponseIssue';
+export type { ApiResponseUnit } from './models/ApiResponseUnit';
 export type { AppointmentDto } from './models/AppointmentDto';
 export type { AppointmentSummaryDto } from './models/AppointmentSummaryDto';
 export type { AttendanceDataDto } from './models/AttendanceDataDto';
@@ -39,6 +40,7 @@ export type { ProviderTeamSummariesDto } from './models/ProviderTeamSummariesDto
 export type { ProviderTeamSummaryDto } from './models/ProviderTeamSummaryDto';
 export type { SessionDto } from './models/SessionDto';
 export type { SessionSummaryDto } from './models/SessionSummaryDto';
+export type { SuccessResponse } from './models/SuccessResponse';
 export type { SupervisorDto } from './models/SupervisorDto';
 export type { SupervisorTeamDto } from './models/SupervisorTeamDto';
 export type { UpdateAppointmentDto } from './models/UpdateAppointmentDto';
