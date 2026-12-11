@@ -1,15 +1,17 @@
 import type { Request, RequestHandler, Response } from 'express'
 import SessionService from '../services/sessionService'
-import DateTimeFormats from '../utils/dateTimeUtils'
 import paths from '../paths'
 import SupervisorService from '../services/supervisorService'
-import HtmlUtils from '../utils/htmlUtils'
 import config from '../config'
 import ProviderService from '../services/providerService'
 import getProvidersAndTeams from './shared/getProvidersAndTeams'
 import SessionIndexPage from '../pages/sessions/sessionIndexPage'
 import { SessionIndexPageInput } from '../@types/user-defined'
 import { generateErrorSummary } from '../utils/errorUtils'
+import { pluralise } from '../utils/utils'
+import { SessionSummaryDto } from '../@types/shared'
+import DateTimeFormats from '../utils/dateTimeUtils'
+import MojDateInput from '../forms/mojDateInput'
 
 export default class indexController {
   constructor(
@@ -44,17 +46,7 @@ export default class indexController {
         return res.render('pages/index')
       }
 
-      const sessions = sessionResponse.map(session => {
-        const formattedDate = DateTimeFormats.isoDateToUIDate(session.date, { format: 'medium' })
-        const hiddenLinkText = HtmlUtils.getHiddenText(HtmlUtils.escape(` ${session.projectName} on ${formattedDate}`))
-        return {
-          ...session,
-          date: DateTimeFormats.isoDateToUIDate(session.date, { format: 'dashed' }),
-          formattedDate,
-          path: paths.sessions.show({ ...session }),
-          linkHtmlContent: `View${hiddenLinkText}`,
-        }
-      })
+      const sessions = this.buildSessionItems(sessionResponse)
 
       return res.render('pages/index', {
         sessions,
@@ -100,17 +92,10 @@ export default class indexController {
 
       const sessionResponse = await this.sessionService.getFilteredSessions(username, teamCode, date.toString())
 
-      const sessions = sessionResponse.map(session => {
-        const formattedDate = DateTimeFormats.isoDateToUIDate(session.date, { format: 'medium' })
-        const hiddenLinkText = HtmlUtils.getHiddenText(HtmlUtils.escape(` ${session.projectName} on ${formattedDate}`))
-        return {
-          ...session,
-          date: DateTimeFormats.isoDateToUIDate(session.date, { format: 'dashed' }),
-          formattedDate,
-          path: paths.sessions.show({ ...session }),
-          linkHtmlContent: `View${hiddenLinkText}`,
-        }
-      })
+      const sessions = this.buildSessionItems(sessionResponse)
+
+      const title =
+        sessions.length === 0 ? 'No sessions' : `${sessions.length} ${pluralise('session', sessions.length)}`
 
       return res.render('pages/index', {
         form: {
@@ -120,10 +105,27 @@ export default class indexController {
           teamItems,
         },
         searchPath: paths.sessions.search({}),
-        sessions,
         showNoResultsMessage: sessions.length === 0,
         sessionsFiltersEnabled: config.featureFlags.sessionsFiltersEnabled,
+        sessions,
+        heading: {
+          title,
+          description: DateTimeFormats.isoDateToUIDate(MojDateInput.toIsoDate(date.toString())),
+        },
       })
     }
+  }
+
+  private buildSessionItems(sessionResponse: SessionSummaryDto[]) {
+    return sessionResponse.map(session => ({
+      title: {
+        text: session.projectName,
+        classes: 'govuk-!-font-weight-bold',
+      },
+      href: paths.sessions.show({ ...session }),
+      hint: {
+        text: `${session.numberOfOffendersAllocated} ${pluralise('person', session.numberOfOffendersAllocated)} scheduled`,
+      },
+    }))
   }
 }

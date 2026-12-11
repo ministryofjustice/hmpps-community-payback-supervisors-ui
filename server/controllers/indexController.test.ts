@@ -7,11 +7,11 @@ import IndexController from './indexController'
 import sessionSummaryFactory from '../testutils/factories/sessionSummaryFactory'
 import SupervisorService from '../services/supervisorService'
 import supervisorFactory from '../testutils/factories/supervisorFactory'
-import HtmlUtils from '../utils/htmlUtils'
 import config from '../config'
 import ProviderService from '../services/providerService'
 import providerSummaryFactory from '../testutils/factories/providerSummaryFactory'
 import GovUkSelectInput from '../forms/GovUkSelectInput'
+import * as Utils from '../utils/utils'
 
 describe('IndexController', () => {
   const request: DeepMocked<Request> = createMock<Request>({})
@@ -54,28 +54,30 @@ describe('IndexController', () => {
     it('should render the previous index page when sessionsFiltersEnabled is disabled', async () => {
       config.featureFlags.sessionsFiltersEnabled = false
       const supervisor = supervisorFactory.build()
-      const sessionResult = sessionSummaryFactory.buildList(2)
+      const sessionResult = sessionSummaryFactory.build({ numberOfOffendersAllocated: 1 })
 
       supervisorService.getSupervisor.mockResolvedValue(supervisor)
-      sessionService.getNextSessions.mockResolvedValue(sessionResult)
+      sessionService.getNextSessions.mockResolvedValue([sessionResult])
 
       const requestHandler = indexController.index()
       const response = createMock<Response>()
 
-      const hiddenText = 'hidden text'
-      jest.spyOn(HtmlUtils, 'getHiddenText').mockReturnValue(hiddenText)
+      jest.spyOn(Utils, 'pluralise').mockReturnValue('person')
 
       await requestHandler(request, response, next)
 
-      const sessions = sessionResult.map(session => {
-        return {
-          ...session,
-          date: DateTimeFormats.isoDateToUIDate(session.date, { format: 'dashed' }),
-          formattedDate: DateTimeFormats.isoDateToUIDate(session.date, { format: 'medium' }),
-          path: paths.sessions.show({ ...session }),
-          linkHtmlContent: `View${hiddenText}`,
-        }
-      })
+      const sessions = [
+        {
+          title: {
+            text: sessionResult.projectName,
+            classes: 'govuk-!-font-weight-bold',
+          },
+          href: paths.sessions.show({ ...sessionResult }),
+          hint: {
+            text: '1 person scheduled',
+          },
+        },
+      ]
 
       expect(response.render).toHaveBeenCalledWith('pages/index', {
         sessions,
@@ -97,7 +99,7 @@ describe('IndexController', () => {
       ]
       providerService.getTeams.mockResolvedValue({ providers: teams } as never)
 
-      const sessionResult = sessionSummaryFactory.buildList(2)
+      const sessionResult = sessionSummaryFactory.buildList(2, { numberOfOffendersAllocated: 2 })
       sessionService.getFilteredSessions.mockResolvedValue(sessionResult)
 
       const req: DeepMocked<Request> = createMock<Request>({
@@ -105,19 +107,36 @@ describe('IndexController', () => {
       })
       const response = createMock<Response>({ locals: { user: { username: 'supervisor1' } } })
 
-      const hiddenText = 'hidden text'
-      jest.spyOn(HtmlUtils, 'getHiddenText').mockReturnValue(hiddenText)
+      jest.spyOn(Utils, 'pluralise').mockReturnValue('people')
+      jest.spyOn(DateTimeFormats, 'isoDateToUIDate').mockReturnValue('17 May 2024')
 
       const requestHandler = indexController.search()
       await requestHandler(req, response, next)
 
-      const sessions = sessionResult.map(session => ({
-        ...session,
-        date: DateTimeFormats.isoDateToUIDate(session.date, { format: 'dashed' }),
-        formattedDate: DateTimeFormats.isoDateToUIDate(session.date, { format: 'medium' }),
-        path: paths.sessions.show({ ...session }),
-        linkHtmlContent: `View${hiddenText}`,
-      }))
+      const sessions = [
+        {
+          title: {
+            text: sessionResult[0].projectName,
+            classes: 'govuk-!-font-weight-bold',
+          },
+          href: paths.sessions.show({ ...sessionResult[0] }),
+          hint: {
+            text: '2 people scheduled',
+          },
+        },
+        {
+          title: {
+            text: sessionResult[1].projectName,
+            classes: 'govuk-!-font-weight-bold',
+          },
+          href: paths.sessions.show({ ...sessionResult[1] }),
+          hint: {
+            text: '2 people scheduled',
+          },
+        },
+      ]
+
+      expect(Utils.pluralise).toHaveBeenCalledWith('person', 2)
 
       expect(sessionService.getFilteredSessions).toHaveBeenCalledWith('supervisor1', 'TEAM1', '17/5/2024')
       expect(response.render).toHaveBeenCalledWith('pages/index', {
@@ -131,6 +150,10 @@ describe('IndexController', () => {
         sessions,
         showNoResultsMessage: false,
         sessionsFiltersEnabled: true,
+        heading: {
+          title: '2 people',
+          description: '17 May 2024',
+        },
       })
     })
   })

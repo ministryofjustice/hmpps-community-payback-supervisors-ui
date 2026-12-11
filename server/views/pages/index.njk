@@ -2,21 +2,29 @@
 {% from "moj/components/date-picker/macro.njk" import mojDatePicker %}
 {% extends "../partials/layout.njk" %}
 {% from "../partials/teamFilter/index.njk" import teamFilter %}
-
+{% from "govuk/components/task-list/macro.njk" import govukTaskList %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
 
-{% set pageTitle = 'Home' %}
 {% set mainClasses = "app-container govuk-body" %}
+
+{% if sessionsFiltersEnabled %}
+  {% set title = 'Find a group session' %}
+{% else %}
+  {% set title = 'Next session' | pluralise(sessions.?length) %}
+{% endif %}
+
+{% if heading %}
+  {% set pageTitle = heading.title + ' - ' + title %}
+{% else %}
+  {% set pageTitle = title %}
+{% endif %}
+
 
 {% block content %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      {% if sessionsFiltersEnabled %}
-        <h1 class="govuk-heading-xl">Find a group session</h1>
-      {% else %}
-        <h1 class="govuk-heading-xl">{{ 'Next session' | pluralise(sessions.?length)}}</h1>
-      {% endif %}
+        <h1 class="govuk-heading-xl">{{ title }}</h1>
     </div>
   </div>
 
@@ -46,37 +54,20 @@
     </div>
   {% endif %}
 
-  {% for session in sessions %}
+  {% if heading %}
+    <span class="govuk-caption-l">{{ heading.description }}</span>
+    <h2 class="govuk-heading-l"> {{ heading.title }} </h2>
 
-    <div class="govuk-grid-row">
-      <div class="govuk-grid-column-two-thirds">
-        <div data-cy="session-details" class="govuk-notification-banner cpb-border-grey" aria-labelledby="govuk-notification-banner-title">
-          <div class="govuk-notification-banner__header cpb-bg-grey">
-            <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
-              {{ session.formattedDate }}
-            </h2>
-          </div>
-          <div class="govuk-notification-banner__content">
-            <h3 class="govuk-notification-banner__heading">
-              {{ session.projectName }}
-            </h3>
-            <p class="govuk-body">{{ session.numberOfOffendersAllocated }} {{ 'person' | pluralise(session.numberOfOffendersAllocated) }} scheduled to work this session</p>
+  {% endif %}
 
-            {{ govukButton({
-              html: session.linkHtmlContent,
-              href: session.path
-            }) }}
-
-          </div>
-        </div>
-      </div>
-    </div>
-
-  {% endfor %}
+  {% if sessions | length %}
+    {{ govukTaskList({
+      attributes: { "data-cy": "session-details" },
+      items: sessions
+    })}}
+  {% endif %}
 
   {% if showNoResultsMessage %}
-    <h2>No results found</h2>
-
     <p>There are no results that match your search. Try searching again using different search criteria.</p>
   {% endif %}
 
