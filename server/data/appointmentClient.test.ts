@@ -58,5 +58,24 @@ describe('AppointmentClient', () => {
 
       expect(response).toBeTruthy()
     })
+
+    it('should send confirmWarnings when warnings have been confirmed', async () => {
+      const projectCode = 'some-code'
+      const data = updateAppointmentOutcomeFactory.build({ deliusId: 1001 })
+
+      nock(config.apis.communityPaybackApi.url)
+        .put(paths.appointments.outcome({ appointmentId: '1001', projectCode }))
+        .query({ confirmWarnings: 'true' })
+        .reply(200)
+
+      const response = await appointmentClient.save({
+        username: 'some-user-name',
+        projectCode,
+        data,
+        confirmWarnings: true,
+      })
+
+      expect(response).toBeTruthy()
+    })
   })
 })

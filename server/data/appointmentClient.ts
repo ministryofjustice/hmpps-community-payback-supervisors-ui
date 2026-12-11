@@ -4,7 +4,7 @@ import logger from '../../logger'
 import paths from '../paths/api'
 import { AppointmentDto } from '../@types/shared/models/AppointmentDto'
 import { GetAppointmentRequest, SaveAppointmentRequest } from '../@types/user-defined'
-import idempotencyKey from '../utils/restClientUtils'
+import idempotencyKey, { confirmWarningsQuery } from '../utils/restClientUtils'
 
 export default class AppointmentClient extends RestClient {
   constructor(authenticationClient: AuthenticationClient) {
@@ -16,10 +16,16 @@ export default class AppointmentClient extends RestClient {
     return (await this.get({ path }, asSystem(username))) as AppointmentDto
   }
 
-  async save({ username, projectCode, data }: SaveAppointmentRequest): Promise<void> {
+  async save({ username, projectCode, data, confirmWarnings }: SaveAppointmentRequest): Promise<void> {
     const path = paths.appointments.outcome({ appointmentId: data.deliusId.toString(), projectCode })
     return this.put(
-      { path, data, retry: true, headers: idempotencyKey('put-appointment', data.deliusId.toString()) },
+      {
+        path,
+        data,
+        query: confirmWarningsQuery(confirmWarnings),
+        retry: true,
+        headers: idempotencyKey('put-appointment', data.deliusId.toString()),
+      },
       asSystem(username),
     )
   }

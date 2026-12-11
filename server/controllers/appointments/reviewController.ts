@@ -1,6 +1,11 @@
 import type { Request, RequestHandler, Response } from 'express'
 import AppointmentService from '../../services/appointmentService'
-import { catchApiValidationErrorOrPropagate, generateErrorSummary, generateErrorTextList } from '../../utils/errorUtils'
+import {
+  catchApiValidationErrorOrPropagate,
+  generateErrorSummary,
+  generateErrorTextList,
+  hasConfirmedWarnings,
+} from '../../utils/errorUtils'
 import { AppointmentNotesAction, AppointmentOutcomeForm, AppointmentParams } from '../../@types/user-defined'
 import AppointmentFormService from '../../services/appointmentFormService'
 import { NotesQuery } from '../../pages/appointments/update/notesPage'
@@ -13,6 +18,7 @@ import SupervisorService from '../../services/supervisorService'
 import setCrnAuditSubject from '../../utils/auditUtils'
 import paths from '../../paths'
 import { pathWithQuery } from '../../utils/utils'
+import config from '../../config'
 
 export default class ReviewController {
   constructor(
@@ -57,9 +63,9 @@ export default class ReviewController {
   }
 
   submit(action: AppointmentNotesAction): RequestHandler {
-    return async (_req: Request, res: Response) => {
-      const appointmentParams = { ..._req.params } as unknown as AppointmentParams
-      const formId = _req.query.form?.toString()
+    return async (req: Request, res: Response) => {
+      const appointmentParams = { ...req.params } as unknown as AppointmentParams
+      const formId = req.query.form?.toString()
 
       const appointment = await this.appointmentService.getAppointment({
         ...appointmentParams,
@@ -78,7 +84,7 @@ export default class ReviewController {
       const { reviewPage, reviewPageData } = this.getReviewPageAndViewData(
         action,
         contactOutcome,
-        { ..._req.body, form: formId },
+        { ...req.body, form: formId },
         appointment,
         formId,
         formData,
@@ -98,17 +104,20 @@ export default class ReviewController {
       }
 
       const payload = reviewPage.buildPayload(appointment, formData, supervisor)
+      const { creditExcessHoursEnabled } = config.featureFlags
+
       try {
         await this.appointmentService.saveAppointment({
           username: res.locals.user.username,
           projectCode: appointmentParams.projectCode,
           data: payload,
+          confirmWarnings: creditExcessHoursEnabled && hasConfirmedWarnings(req),
         })
 
         return res.redirect(reviewPage.nextPath(appointmentParams.projectCode, appointmentParams.appointmentId))
       } catch (error) {
         return catchApiValidationErrorOrPropagate(
-          _req,
+          req,
           res,
           error,
           pathWithQuery(
@@ -116,8 +125,11 @@ export default class ReviewController {
               projectCode: appointment.projectCode,
               appointmentId: appointmentParams.appointmentId,
             }),
-            { form: formId, ...{ alertPractitioner: _req.body.alertPractitioner } },
+            { form: formId, ...{ alertPractitioner: req.body.alertPractitioner } },
           ),
+          {
+            warningCodesAsErrors: creditExcessHoursEnabled ? [] : ['CREDITED_TIME_EXCEEDS_REMAINING_REQUIREMENT_TIME'],
+          },
         )
       }
     }
