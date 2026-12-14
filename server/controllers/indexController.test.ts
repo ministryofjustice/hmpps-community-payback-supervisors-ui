@@ -5,32 +5,25 @@ import DateTimeFormats from '../utils/dateTimeUtils'
 import paths from '../paths'
 import IndexController from './indexController'
 import sessionSummaryFactory from '../testutils/factories/sessionSummaryFactory'
-import SupervisorService from '../services/supervisorService'
-import supervisorFactory from '../testutils/factories/supervisorFactory'
 import HtmlUtils from '../utils/htmlUtils'
-import config from '../config'
 import ProviderService from '../services/providerService'
 import providerSummaryFactory from '../testutils/factories/providerSummaryFactory'
 import GovUkSelectInput from '../forms/GovUkSelectInput'
 
 describe('IndexController', () => {
-  const request: DeepMocked<Request> = createMock<Request>({})
   const next: DeepMocked<NextFunction> = createMock<NextFunction>({})
 
   let indexController: IndexController
   const sessionService = createMock<SessionService>()
-  const supervisorService = createMock<SupervisorService>()
   const providerService = createMock<ProviderService>()
 
   beforeEach(() => {
-    indexController = new IndexController(sessionService, supervisorService, providerService)
+    indexController = new IndexController(sessionService, providerService)
     jest.clearAllMocks()
   })
 
   describe('index', () => {
-    it('renders the index page with filters when sessionsFiltersEnabled is enabled', async () => {
-      config.featureFlags.sessionsFiltersEnabled = true
-
+    it('renders the index page with filters', async () => {
       const providers = providerSummaryFactory.buildList(2)
       providerService.getProviders.mockResolvedValue(providers)
 
@@ -47,47 +40,12 @@ describe('IndexController', () => {
           providerItems: GovUkSelectInput.getOptions(providers, 'name', 'code', 'Choose region', undefined),
         },
         searchPath: paths.sessions.search({}),
-        sessionsFiltersEnabled: config.featureFlags.sessionsFiltersEnabled,
-      })
-    })
-
-    it('should render the previous index page when sessionsFiltersEnabled is disabled', async () => {
-      config.featureFlags.sessionsFiltersEnabled = false
-      const supervisor = supervisorFactory.build()
-      const sessionResult = sessionSummaryFactory.buildList(2)
-
-      supervisorService.getSupervisor.mockResolvedValue(supervisor)
-      sessionService.getNextSessions.mockResolvedValue(sessionResult)
-
-      const requestHandler = indexController.index()
-      const response = createMock<Response>()
-
-      const hiddenText = 'hidden text'
-      jest.spyOn(HtmlUtils, 'getHiddenText').mockReturnValue(hiddenText)
-
-      await requestHandler(request, response, next)
-
-      const sessions = sessionResult.map(session => {
-        return {
-          ...session,
-          date: DateTimeFormats.isoDateToUIDate(session.date, { format: 'dashed' }),
-          formattedDate: DateTimeFormats.isoDateToUIDate(session.date, { format: 'medium' }),
-          path: paths.sessions.show({ ...session }),
-          linkHtmlContent: `View${hiddenText}`,
-        }
-      })
-
-      expect(response.render).toHaveBeenCalledWith('pages/index', {
-        sessions,
-        sessionsFiltersEnabled: config.featureFlags.sessionsFiltersEnabled,
       })
     })
   })
 
   describe('search', () => {
-    it('renders the index page with results when sessionsFiltersEnabled is enabled', async () => {
-      config.featureFlags.sessionsFiltersEnabled = true
-
+    it('renders the index page with results', async () => {
       const providers = providerSummaryFactory.buildList(2)
       providerService.getProviders.mockResolvedValue(providers)
 
@@ -130,7 +88,6 @@ describe('IndexController', () => {
         searchPath: paths.sessions.search({}),
         sessions,
         showNoResultsMessage: false,
-        sessionsFiltersEnabled: true,
       })
     })
   })

@@ -36,7 +36,6 @@ import { AppointmentDto } from '../../../../server/@types/shared'
 import appointmentOutcomeFormFactory from '../../../../server/testutils/factories/appointmentOutcomeFormFactory'
 import StartTimePage from '../../../pages/appointments/update/startTimePage'
 import supervisorFactory from '../../../../server/testutils/factories/supervisorFactory'
-import sessionSummaryFactory from '../../../../server/testutils/factories/sessionSummaryFactory'
 import providerSummaryFactory from '../../../../server/testutils/factories/providerSummaryFactory'
 import providerTeamSummaryFactory from '../../../../server/testutils/factories/providerTeamSummaryFactory'
 import Utils from '../../../utils'
@@ -59,9 +58,7 @@ context('Attendance outcome', () => {
     cy.task('stubGetProviders', { providers: { providers } })
     cy.task('stubGetTeams', { teams: { providers: teams }, providerCode: provider.code })
     const supervisor = supervisorFactory.build()
-    const allocations = [sessionSummaryFactory.build({ date: '2025-09-15' })]
     cy.task('stubFindSupervisor', { supervisor })
-    cy.task('stubNextSessions', { sessionSummaries: { allocations }, teamCodes: [supervisor.unpaidWorkTeams[0].code] })
 
     const attendedOutcome = contactOutcomeFactory.build({ code: 'ATTC' })
     const contactOutcomes = contactOutcomesFactory.build({ contactOutcomes: [attendedOutcome] })

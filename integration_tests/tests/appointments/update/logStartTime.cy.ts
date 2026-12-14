@@ -38,7 +38,6 @@ import StartTimePage from '../../../pages/appointments/update/startTimePage'
 import Page from '../../../pages/page'
 import SessionPage from '../../../pages/session'
 import { AppointmentDto } from '../../../../server/@types/shared'
-import sessionSummaryFactory from '../../../../server/testutils/factories/sessionSummaryFactory'
 import supervisorFactory from '../../../../server/testutils/factories/supervisorFactory'
 import appointmentOutcomeFormFactory from '../../../../server/testutils/factories/appointmentOutcomeFormFactory'
 import ReviewPage from '../../../pages/appointments/update/reviewPage'
@@ -48,7 +47,6 @@ import {
   contactOutcomeFactory,
   contactOutcomesFactory,
 } from '../../../../server/testutils/factories/contactOutcomeFactory'
-import { SessionSummariesDto } from '../../../../server/@types/user-defined'
 import providerSummaryFactory from '../../../../server/testutils/factories/providerSummaryFactory'
 import providerTeamSummaryFactory from '../../../../server/testutils/factories/providerTeamSummaryFactory'
 import Utils from '../../../utils'
@@ -67,9 +65,7 @@ context('Log start time ', () => {
     cy.task('stubGetProviders', { providers: { providers } })
     cy.task('stubGetTeams', { teams: { providers: teams }, providerCode: provider.code })
     const supervisor = supervisorFactory.build()
-    const allocations = [sessionSummaryFactory.build({ date: '2025-09-15' })]
     cy.task('stubFindSupervisor', { supervisor })
-    cy.task('stubNextSessions', { sessionSummaries: { allocations }, teamCodes: [supervisor.unpaidWorkTeams[0].code] })
     cy.task('stubSaveAppointmentForm')
     cy.task('stubGetAppointmentForm', { form: appointmentOutcomeFormFactory.build() })
 
@@ -167,16 +163,9 @@ context('Log start time ', () => {
   // Scenario: 400 error from the API
   describe('absent with error', () => {
     it('navigates from confirm absent page to session page', () => {
-      const sessionSummary = sessionSummaryFactory.build({
-        date: '2025-09-15',
-        projectCode: 'N56123456',
-        numberOfOffendersAllocated: 1,
-      })
       const supervisor = supervisorFactory.build()
-      const sessionSummaries = { allocations: [sessionSummary] } as SessionSummariesDto
 
       cy.task('stubFindSupervisor', { supervisor })
-      cy.task('stubNextSessions', { sessionSummaries, teamCodes: [supervisor.unpaidWorkTeams[0].code] })
 
       const appointmentSummaries = appointmentSummaryFactory.buildList(3)
       const session = sessionFactory.build({ appointmentSummaries })

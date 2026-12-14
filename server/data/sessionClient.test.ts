@@ -43,25 +43,6 @@ describe('SessionClient', () => {
     })
   })
 
-  describe('nextSession', () => {
-    it('should make a GET request to the nextSession path using system token and return the response body', async () => {
-      const teamCodes = ['5678']
-      const username = 'some-username'
-      const page = 1
-
-      const sessionSummary = sessionSummaryFactory.build()
-
-      nock(config.apis.communityPaybackApi.url)
-        .get(`${paths.sessions.next.pattern}?teamCodes=${teamCodes[0]}&page=${page}`)
-        .matchHeader('authorization', 'Bearer test-system-token-for-some-username')
-        .reply(200, sessionSummary)
-
-      const response = await sessionClient.nextSessions({ username, teamCodes, page })
-
-      expect(response).toEqual(sessionSummary)
-    })
-  })
-
   describe('filterSessions', () => {
     it('should make a GET request to the filterSessions path using system token and return the response body', async () => {
       const teamCode = '5678'

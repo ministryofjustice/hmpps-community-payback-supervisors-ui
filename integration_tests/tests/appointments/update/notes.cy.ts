@@ -41,7 +41,6 @@
 import appointmentFactory from '../../../../server/testutils/factories/appointmentFactory'
 import Page from '../../../pages/page'
 import { AppointmentDto } from '../../../../server/@types/shared'
-import sessionSummaryFactory from '../../../../server/testutils/factories/sessionSummaryFactory'
 import supervisorFactory from '../../../../server/testutils/factories/supervisorFactory'
 import appointmentOutcomeFormFactory from '../../../../server/testutils/factories/appointmentOutcomeFormFactory'
 import ReviewPage from '../../../pages/appointments/update/reviewPage'
@@ -69,9 +68,7 @@ context('Notes', () => {
     cy.task('stubGetProviders', { providers: { providers } })
     cy.task('stubGetTeams', { teams: { providers: teams }, providerCode: provider.code })
     const supervisor = supervisorFactory.build()
-    const allocations = [sessionSummaryFactory.build({ date: '2025-09-15' })]
     cy.task('stubFindSupervisor', { supervisor })
-    cy.task('stubNextSessions', { sessionSummaries: { allocations }, teamCodes: [supervisor.unpaidWorkTeams[0].code] })
     cy.task('stubSaveAppointmentForm')
     cy.task('stubGetAppointmentForm', { form: appointmentOutcomeFormFactory.build(), formId })
 

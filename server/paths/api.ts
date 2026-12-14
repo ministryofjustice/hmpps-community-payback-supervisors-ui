@@ -21,7 +21,6 @@ export default {
   },
   sessions: {
     search: commonPath.path('/teams/:teamCode/sessions'),
-    next: supervisorUiPath.path('sessions/recent'),
   },
   referenceData: {
     contactOutcomes: referenceDataPath.path('contact-outcomes'),
