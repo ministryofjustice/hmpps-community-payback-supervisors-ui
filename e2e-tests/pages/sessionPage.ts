@@ -2,7 +2,6 @@
 
 import { expect, Locator, Page } from '@playwright/test'
 import BasePage from './basePage'
-import { AppointmentTestData } from '../delius/deliusTestData'
 
 export default class SessionPage extends BasePage {
   readonly expect: SessionPageAssertions
@@ -27,17 +26,9 @@ export default class SessionPage extends BasePage {
 class SessionPageAssertions {
   constructor(private readonly page: SessionPage) {}
 
-  async toBeOnThePage() {
-    await expect(this.page.headingLocator).toContainText('Session details')
-  }
-
-  async toShowSessionDetails(deliusTestData: AppointmentTestData) {
-    await expect(this.page.page.getByRole('heading', { name: deliusTestData.project.name })).toBeVisible()
-    await expect(
-      this.page.page.getByRole('heading', {
-        name: this.getCurrentDateInFormatForSession(),
-      }),
-    ).toBeVisible()
+  async toBeOnThePage(projectName: string) {
+    await expect(this.page.headingLocator).toContainText(projectName)
+    await expect(this.page.page.getByText(this.getCurrentDateInFormatForSession())).toBeVisible()
   }
 
   private getCurrentDateInFormatForSession() {

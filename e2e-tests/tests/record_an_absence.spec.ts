@@ -17,8 +17,7 @@ test('Record an absence', async ({ page, supervisorUser, testData, team }) => {
   await homePage.clickViewDetailsForProject(project.name)
 
   const sessionPage = new SessionPage(page)
-  await sessionPage.expect.toBeOnThePage()
-  await sessionPage.expect.toShowSessionDetails(testData)
+  await sessionPage.expect.toBeOnThePage(project.name)
   await sessionPage.clickOnAnAppointmentForPerson(person.getFullName())
 
   const appointmentPage = new AppointmentPage(page)
@@ -41,7 +40,7 @@ test('Record an absence', async ({ page, supervisorUser, testData, team }) => {
 
   await confirmAbsentPage.clickLinkToSessionPage()
 
-  await sessionPage.expect.toBeOnThePage()
+  await sessionPage.expect.toBeOnThePage(project.name)
 
   await sessionPage.expect.appointmentToHaveStatus(person.getFullName(), 'Unacceptable absence')
 
