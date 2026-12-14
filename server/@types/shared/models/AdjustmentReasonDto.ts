@@ -6,7 +6,6 @@ export type AdjustmentReasonDto = {
     deliusCode: string;
     hintText?: string | null;
     id: string;
-    maxMinutesAllowed: number;
     name: string;
     rank: number;
 };
