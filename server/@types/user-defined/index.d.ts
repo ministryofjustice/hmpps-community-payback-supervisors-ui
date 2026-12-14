@@ -10,11 +10,6 @@ export interface GetSessionRequest extends BaseRequest {
   date: string
 }
 
-export interface GetNextSessionsRequest extends BaseRequest {
-  teamCodes: Array<string>
-  page: number
-}
-
 export interface GetFilteredSessionsRequest extends BaseRequest {
   teamCode: string
   date: string

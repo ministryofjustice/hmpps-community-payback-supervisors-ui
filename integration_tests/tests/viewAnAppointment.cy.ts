@@ -40,7 +40,6 @@ import sessionFactory from '../../server/testutils/factories/sessionFactory'
 import appointmentSummaryFactory from '../../server/testutils/factories/appointmentSummaryFactory'
 import AppointmentPage from '../pages/appointment'
 import appointmentFactory from '../../server/testutils/factories/appointmentFactory'
-import sessionSummaryFactory from '../../server/testutils/factories/sessionSummaryFactory'
 import supervisorFactory from '../../server/testutils/factories/supervisorFactory'
 import appointmentOutcomeFormFactory from '../../server/testutils/factories/appointmentOutcomeFormFactory'
 import AttendanceOutcomePage from '../pages/appointments/update/attendanceOutcomePage'
@@ -64,9 +63,7 @@ context('viewAnAppointment', () => {
     cy.task('stubGetProviders', { providers: { providers } })
     cy.task('stubGetTeams', { teams: { providers: teams }, providerCode: provider.code })
     const supervisor = supervisorFactory.build()
-    const allocations = [sessionSummaryFactory.build({ date: '2025-09-15' })]
     cy.task('stubFindSupervisor', { supervisor })
-    cy.task('stubNextSessions', { sessionSummaries: { allocations }, teamCodes: [supervisor.unpaidWorkTeams[0].code] })
 
     const contactOutcomes = contactOutcomesFactory.build({
       contactOutcomes: [contactOutcomeFactory.build({ enforceable: true }), contactOutcomeFactory.build()],

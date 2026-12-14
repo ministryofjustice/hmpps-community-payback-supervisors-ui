@@ -1,5 +1,5 @@
 import type { SuperAgentRequest } from 'superagent'
-import { stubFor, arrayToQueryStubMappings } from './wiremock'
+import { stubFor } from './wiremock'
 import paths from '../../server/paths/api'
 import type { PagedModelSessionSummaryDto, SessionDto } from '../../server/@types/shared'
 import { SessionSummariesDto } from '../../server/@types/user-defined'
@@ -27,32 +27,6 @@ export default {
         status: 200,
         headers: { 'Content-Type': 'application/json;charset=UTF-8' },
         jsonBody: session,
-      },
-    })
-  },
-  stubNextSessions: ({
-    sessionSummaries,
-    teamCodes,
-  }: {
-    sessionSummaries: SessionSummariesDto
-    teamCodes: string[]
-  }): SuperAgentRequest => {
-    const query = {
-      teamCodes: {
-        includes: arrayToQueryStubMappings(teamCodes),
-      },
-    }
-    return stubFor({
-      request: {
-        method: 'GET',
-        urlPath: paths.sessions.next.pattern,
-        queryParameters: query,
-      },
-
-      response: {
-        status: 200,
-        headers: { 'Content-Type': 'application/json;charset=UTF-8' },
-        jsonBody: singlePageOf(sessionSummaries),
       },
     })
   },

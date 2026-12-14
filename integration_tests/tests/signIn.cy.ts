@@ -1,7 +1,6 @@
 import IndexPage from '../pages/index'
 import AuthSignInPage from '../pages/authSignIn'
 import Page from '../pages/page'
-import sessionSummaryFactory from '../../server/testutils/factories/sessionSummaryFactory'
 import config from '../../server/config'
 import AuthErrorPage from '../pages/authErrorPage'
 import supervisorFactory from '../../server/testutils/factories/supervisorFactory'
@@ -18,9 +17,7 @@ context('Sign In', () => {
     cy.task('stubGetProviders', { providers: { providers } })
     cy.task('stubGetTeams', { teams: { providers: teams }, providerCode: provider.code })
     const supervisor = supervisorFactory.build()
-    const allocations = [sessionSummaryFactory.build({ date: '2025-09-15' })]
     cy.task('stubFindSupervisor', { supervisor })
-    cy.task('stubNextSessions', { sessionSummaries: { allocations }, teamCodes: [supervisor.unpaidWorkTeams[0].code] })
   })
 
   it('Unauthenticated user directed to auth', () => {
