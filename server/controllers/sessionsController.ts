@@ -69,12 +69,15 @@ export default class SessionsController {
         }
       })
 
+      const recordedCount = session.appointmentSummaries.filter(appointment => appointment.contactOutcome).length
+
       res.render('sessions/show', {
         session: {
           ...session,
           appointmentSummaries,
           formattedDate: DateTimeFormats.isoDateToUIDate(session.date),
           formattedLocation: LocationUtils.locationToParagraph(session.location),
+          recordedCount,
         },
         errorList,
       })

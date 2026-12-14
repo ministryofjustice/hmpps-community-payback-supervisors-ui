@@ -69,6 +69,7 @@ describe('SessionsController', () => {
           ...session,
           formattedDate: date,
           formattedLocation: location,
+          recordedCount: 1,
           appointmentSummaries: [
             {
               title: { text: 'Sam Smith', classes: 'govuk-!-font-weight-bold' },
@@ -178,6 +179,7 @@ describe('SessionsController', () => {
           ...session,
           formattedDate: date,
           formattedLocation: location,
+          recordedCount: 0,
           appointmentSummaries: [
             {
               title: { text: 'Sam Smith', classes: 'govuk-!-font-weight-bold' },
@@ -233,6 +235,7 @@ describe('SessionsController', () => {
           ...session,
           formattedDate: date,
           formattedLocation: location,
+          recordedCount: 1,
           appointmentSummaries: [
             {
               title: { text: 'Sam Smith', classes: 'govuk-!-font-weight-bold' },

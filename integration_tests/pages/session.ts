@@ -31,7 +31,8 @@ export default class SessionPage extends Page {
     )
 
     const appointmentCount = this.session.appointmentSummaries.length
-    cy.get('h2').should('contain.text', `${appointmentCount} people scheduled on this session`)
+    const recordedCount = this.session.appointmentSummaries.filter(appointment => appointment.contactOutcome).length
+    cy.get('h2').should('contain.text', `${recordedCount} of ${appointmentCount} recorded`)
   }
 
   shouldShowAppointmentsForEachOffender() {
