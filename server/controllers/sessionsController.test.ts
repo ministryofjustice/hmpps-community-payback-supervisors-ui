@@ -252,5 +252,78 @@ describe('SessionsController', () => {
         },
       })
     })
+
+    it('should render "Restricted access" as the title when the offender has no name', async () => {
+      const offenderMock: jest.Mock = Offender as unknown as jest.Mock<Offender>
+      const offender = {
+        name: undefined as string | undefined,
+        crn: 'CRN123',
+        isLimited: false,
+      }
+      offenderMock.mockImplementation(() => offender)
+
+      const appointmentSummary = appointmentSummaryFactory.build()
+      const session = sessionFactory.build({ appointmentSummaries: [appointmentSummary] })
+
+      sessionService.getSession.mockResolvedValue(session)
+      jest.spyOn(AppointmentUtils, 'getStatusColour').mockReturnValue('teal')
+      jest.spyOn(HtmlUtils, 'getStatusTagClass').mockReturnValue('status-class')
+
+      const date = '12 February 2025'
+      jest.spyOn(DateTimeFormats, 'isoDateToUIDate').mockReturnValue(date)
+
+      const location = '12 Hampton Road'
+      jest.spyOn(LocationUtils, 'locationToParagraph').mockReturnValue(location)
+
+      const requestHandler = sessionsController.show()
+      const response = createMock<Response>()
+
+      await requestHandler(request, response, next)
+
+      expect(response.render).toHaveBeenCalledWith('sessions/show', {
+        session: {
+          ...session,
+          formattedDate: date,
+          formattedLocation: location,
+          recordedCount: 1,
+          appointmentSummaries: [
+            {
+              title: { text: 'Restricted access', classes: 'govuk-!-font-weight-bold' },
+              href: paths.appointments.show({
+                projectCode: session.projectCode,
+                appointmentId: appointmentSummary.id.toString(),
+              }),
+              hint: { text: 'CRN123' },
+              status: { tag: { text: appointmentSummary.contactOutcome.name, classes: 'status-class' } },
+            },
+          ],
+        },
+      })
+    })
+
+    it('should only audit appointments where the offender has a CRN', async () => {
+      const withCrn = appointmentSummaryFactory.build()
+      const withoutCrn = appointmentSummaryFactory.build({ offender: { ...withCrn.offender, crn: '' } })
+      const session = sessionFactory.build({ appointmentSummaries: [withCrn, withoutCrn] })
+      const params = { projectCode: session.projectCode, date: session.date }
+      const requestWithParams = createMock<Request>({ id: 'request-id', params })
+      const response = createMock<Response>({ locals: { user: { username: 'test-user' } } })
+
+      sessionService.getSession.mockResolvedValue(session)
+
+      const requestHandler = sessionsController.show()
+
+      await requestHandler(requestWithParams, response, next)
+
+      expect(auditService.sendAuditMessage).toHaveBeenCalledTimes(1)
+      expect(auditService.sendAuditMessage).toHaveBeenCalledWith({
+        action: Page.VIEW_SESSION_APPOINTMENTS,
+        username: 'test-user',
+        details: params,
+        correlationId: 'request-id',
+        subjectType: 'CRN',
+        subjectId: withCrn.offender.crn,
+      })
+    })
   })
 })
