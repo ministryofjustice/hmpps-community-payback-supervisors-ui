@@ -1,5 +1,4 @@
 import { ProviderSummaryDto, ProviderTeamSummaryDto, SessionSummaryDto } from '../../server/@types/shared'
-import DateTimeFormats from '../../server/utils/dateTimeUtils'
 import Page, { PageElement } from './page'
 import SelectInput from './components/selectComponent'
 
@@ -18,7 +17,10 @@ export default class IndexPage extends Page {
 
   headerPhaseBanner = (): PageElement => cy.get('.govuk-phase-banner')
 
-  clickViewSession = () => cy.get('a').contains('View').click()
+  clickViewSession = () =>
+    this.getSessionItem(0).within(() => {
+      cy.get('a').click()
+    })
 
   shouldShowSearchForm() {
     cy.get('h2').contains('Filter sessions')
@@ -45,32 +47,22 @@ export default class IndexPage extends Page {
 
   shouldShowSessionSummaryDetails() {
     this.sessionSummaries.forEach((sessionSummary, i) => {
-      cy.get('[data-cy=session-details]')
-        .eq(i)
-        .within(() => {
-          cy.get('h2').should(
-            'contain.text',
-            DateTimeFormats.isoDateToUIDate(sessionSummary.date, { format: 'medium' }),
-          )
-          cy.get('h3').should('contain.text', sessionSummary.projectName)
-          cy.get('p').should('contain.text', sessionSummary.numberOfOffendersAllocated)
-        })
+      this.getSessionItem(i).within(() => {
+        cy.get('a').should('contain.text', sessionSummary.projectName)
+        cy.get('div').should('contain.text', sessionSummary.numberOfOffendersAllocated)
+      })
     })
   }
 
+  private getSessionItem(i: number) {
+    return cy.get('[data-cy=session-details] > li').eq(i)
+  }
+
   shouldContainPersonTextForSession(i: number) {
-    cy.get('[data-cy=session-details]')
-      .eq(i)
-      .within(() => {
-        cy.get('p').should('contain.text', 'person')
-      })
+    this.getSessionItem(i).should('contain.text', 'person')
   }
 
   shouldContainPeopleTextForSession(i: number) {
-    cy.get('[data-cy=session-details]')
-      .eq(i)
-      .within(() => {
-        cy.get('p').should('contain.text', 'people')
-      })
+    this.getSessionItem(i).should('contain.text', 'people')
   }
 }

@@ -19,12 +19,7 @@ export default class HomePage extends BasePage {
   }
 
   async clickViewDetailsForProject(projectName: string) {
-    await this.page
-      .locator('.govuk-notification-banner__content', {
-        has: this.page.getByRole('heading', { name: projectName }),
-      })
-      .getByRole('button', { name: 'View' })
-      .click()
+    await this.page.getByRole('link', { name: projectName }).click()
   }
 
   async visit() {
