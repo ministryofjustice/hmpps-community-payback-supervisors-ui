@@ -19,7 +19,9 @@ export default class SessionPage extends Page {
   }
 
   clickOnAnAppointment() {
-    cy.get('a').contains('View').click()
+    this.getAppointmentItem(0).within(() => {
+      cy.get('a').click()
+    })
   }
 
   shouldShowSessionDetails() {
@@ -52,13 +54,13 @@ export default class SessionPage extends Page {
 
   shouldShowAppointmentsWithRestrictedAccess() {
     this.offenders.forEach((_offender, i) => {
-      cy.get('.govuk-list li').eq(i).find('h3').should('contain', 'Restricted access')
+      this.getAppointmentItem(i).should('contain', 'Restricted access')
     })
   }
 
   shouldShowAppointmentsWithNoLink() {
     this.offenders.forEach((_offender, i) => {
-      cy.get('.govuk-list li').eq(i).find('a').should('not.exist')
+      this.getAppointmentItem(i).find('a').should('not.exist')
     })
   }
 
@@ -67,5 +69,9 @@ export default class SessionPage extends Page {
       cy.get('li').contains(message)
     })
     this.shouldHaveErrorPageTitle()
+  }
+
+  private getAppointmentItem(i: number) {
+    return cy.get('[data-cy=appointments] > li').eq(i)
   }
 }

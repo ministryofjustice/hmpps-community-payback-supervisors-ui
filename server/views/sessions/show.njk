@@ -2,6 +2,8 @@
 
 {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
 {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/task-list/macro.njk" import govukTaskList %}
+
 
 {% set pageTitle = session.projectName %}
 {% set mainClasses = "app-container govuk-body" %}
@@ -55,31 +57,12 @@
       {{ session.appointmentSummaries.length }} {{ 'person' | pluralise(session.appointmentSummaries.length) }} scheduled on this session
     </h2>
 
-    <ul class="govuk-list">
-      {% for appointment in session.appointmentSummaries %}
-        {% set offenderName = appointment.formattedOffender.name | default(appointment.formattedOffender.crn) %}
-        <li>
-          <div class="govuk-summary-card">
-            <div class="govuk-summary-card__title-wrapper">
-              <h3 class="govuk-summary-card__title">
-                {{ offenderName }}
-              </h3>
-
-              <div class="govuk-summary-card__actions">
-                <div class="govuk-summary-card__action">
-                  {% if appointment.withViewLink %}
-                    <a class="govuk-link" href="{{ appointment.path }}">View<span class="govuk-visually-hidden"> {{ offenderName }}</span></a>
-                  {% endif %}
-                </div>
-              </div>
-            </div>
-            <div class="govuk-summary-card__content govuk-!-padding-bottom-3">
-              {{ appointment.statusTagHtml | safe }}
-            </div>
-          </div>
-        </li>
-      {% endfor %}
-    </ul>
+  {% if session.appointmentSummaries %}
+        {{ govukTaskList({
+      attributes: { "data-cy": "appointments" },
+      items: session.appointmentSummaries
+    })}}
+  {% endif %}
   </div>
 </div>
 

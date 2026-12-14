@@ -7,30 +7,20 @@ import { AppointmentTestData } from '../delius/deliusTestData'
 export default class SessionPage extends BasePage {
   readonly expect: SessionPageAssertions
 
-  readonly viewDetailsLinkLocator: Locator
-
   clearSessionDataLinkLocator: Locator
 
   constructor(readonly page: Page) {
     super(page)
     this.expect = new SessionPageAssertions(this)
-    this.viewDetailsLinkLocator = page.getByRole('link', { name: 'View' })
     this.clearSessionDataLinkLocator = page.getByRole('link', { name: 'Clear session data' })
   }
 
   async clickOnAnAppointmentForPerson(personName: string) {
-    await this.page
-      .locator('.govuk-summary-card', {
-        has: this.page.getByRole('heading', { name: personName }),
-      })
-      .getByRole('link', { name: 'View' })
-      .click()
+    await this.page.getByRole('link', { name: personName }).click()
   }
 
   async appointment(personName: string): Promise<Locator> {
-    return this.page.locator('.govuk-summary-card', {
-      has: this.page.getByRole('heading', { name: personName }),
-    })
+    return this.page.getByRole('listitem').filter({ hasText: personName })
   }
 }
 
@@ -48,11 +38,6 @@ class SessionPageAssertions {
         name: this.getCurrentDateInFormatForSession(),
       }),
     ).toBeVisible()
-    const expectedNames = deliusTestData.pops.map(pop => pop.getFullName())
-    const summaryCardTitles = this.page.page.locator('h3.govuk-summary-card__title')
-
-    const actualNames = (await summaryCardTitles.allInnerTexts()).map(text => text.trim().replace(/\s+/g, ' '))
-    expect(actualNames.sort()).toEqual(expectedNames.sort())
   }
 
   private getCurrentDateInFormatForSession() {

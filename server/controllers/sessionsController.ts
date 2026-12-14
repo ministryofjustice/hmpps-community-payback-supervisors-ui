@@ -7,6 +7,7 @@ import paths from '../paths'
 import AppointmentUtils from '../utils/appointmentUtils'
 import AuditService, { Page } from '../services/auditService'
 import { generateErrorTextList } from '../utils/errorUtils'
+import HtmlUtils from '../utils/htmlUtils'
 
 export default class SessionsController {
   constructor(
@@ -46,14 +47,25 @@ export default class SessionsController {
       const appointmentSummaries = session.appointmentSummaries.map(appointment => {
         const offender = new Offender(appointment.offender)
         return {
-          ...appointment,
-          formattedOffender: offender,
-          path: paths.appointments.show({
-            projectCode: session.projectCode,
-            appointmentId: appointment.id.toString(),
-          }),
-          statusTagHtml: AppointmentUtils.buildStatusTag(appointment.contactOutcome),
-          withViewLink: !offender.isLimited,
+          title: {
+            text: offender.name || 'Restricted access',
+            classes: 'govuk-!-font-weight-bold',
+          },
+          href: !offender.isLimited
+            ? paths.appointments.show({
+                projectCode: session.projectCode,
+                appointmentId: appointment.id.toString(),
+              })
+            : undefined,
+          hint: {
+            text: offender.crn,
+          },
+          status: {
+            tag: {
+              text: appointment.contactOutcome?.name ?? 'Scheduled',
+              classes: HtmlUtils.getStatusTagClass(AppointmentUtils.getStatusColour(appointment.contactOutcome)),
+            },
+          },
         }
       })
 

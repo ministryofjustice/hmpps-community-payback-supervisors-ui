@@ -11,6 +11,8 @@ import appointmentSummaryFactory from '../testutils/factories/appointmentSummary
 import paths from '../paths'
 import AppointmentUtils from '../utils/appointmentUtils'
 import * as ErrorUtils from '../utils/errorUtils'
+import HtmlUtils from '../utils/htmlUtils'
+import { contactOutcomeFactory } from '../testutils/factories/contactOutcomeFactory'
 
 jest.mock('../models/offender')
 
@@ -52,11 +54,16 @@ describe('SessionsController', () => {
       const location = '12 Hampton Road'
       jest.spyOn(LocationUtils, 'locationToParagraph').mockReturnValue(location)
 
-      const statusTagHtml = '<strong>Contact outcome name</strong>'
-      jest.spyOn(AppointmentUtils, 'buildStatusTag').mockReturnValue(statusTagHtml)
+      const statusColour = 'teal'
+      const getStatusColourSpy = jest.spyOn(AppointmentUtils, 'getStatusColour').mockReturnValue(statusColour)
+
+      const statusTagClass = 'govuk-tag--teal cpb-unset-max-width'
+      const getStatusTagClassSpy = jest.spyOn(HtmlUtils, 'getStatusTagClass').mockReturnValue(statusTagClass)
 
       await requestHandler(request, response, next)
 
+      expect(getStatusColourSpy).toHaveBeenCalledWith(appointmentSummary.contactOutcome)
+      expect(getStatusTagClassSpy).toHaveBeenCalledWith(statusColour)
       expect(response.render).toHaveBeenCalledWith('sessions/show', {
         session: {
           ...session,
@@ -64,14 +71,18 @@ describe('SessionsController', () => {
           formattedLocation: location,
           appointmentSummaries: [
             {
-              ...appointmentSummary,
-              formattedOffender: offender,
-              path: paths.appointments.show({
+              title: { text: 'Sam Smith', classes: 'govuk-!-font-weight-bold' },
+              href: paths.appointments.show({
                 projectCode: session.projectCode,
                 appointmentId: appointmentSummary.id.toString(),
               }),
-              statusTagHtml,
-              withViewLink: true,
+              hint: { text: 'CRN123' },
+              status: {
+                tag: {
+                  text: appointmentSummary.contactOutcome.name,
+                  classes: statusTagClass,
+                },
+              },
             },
           ],
         },
@@ -92,13 +103,14 @@ describe('SessionsController', () => {
 
       sessionService.getSession.mockResolvedValue(session)
 
+      const errorList = [{ text: 'Some error' }]
+      jest.spyOn(ErrorUtils, 'generateErrorTextList').mockReturnValue(errorList)
+
       const requestHandler = sessionsController.show()
 
       await requestHandler(requestWithParams, response, next)
 
-      const errorList = [{ text: 'Some error' }]
-      jest.spyOn(ErrorUtils, 'generateErrorTextList').mockReturnValue(errorList)
-
+      expect(ErrorUtils.generateErrorTextList).toHaveBeenCalledWith(['Some error'])
       expect(response.render).toHaveBeenCalledWith(
         'sessions/show',
         expect.objectContaining({
@@ -153,11 +165,14 @@ describe('SessionsController', () => {
       const location = '12 Hampton Road'
       jest.spyOn(LocationUtils, 'locationToParagraph').mockReturnValue(location)
 
-      const statusTagHtml = '<strong>Scheduled</strong>'
-      jest.spyOn(AppointmentUtils, 'buildStatusTag').mockReturnValue(statusTagHtml)
+      const statusTagClass = 'govuk-tag--grey cpb-unset-max-width'
+      const getStatusColourSpy = jest.spyOn(AppointmentUtils, 'getStatusColour').mockReturnValue('grey')
+      const getStatusTagClassSpy = jest.spyOn(HtmlUtils, 'getStatusTagClass').mockReturnValue(statusTagClass)
 
       await requestHandler(request, response, next)
 
+      expect(getStatusColourSpy).toHaveBeenCalledWith(null)
+      expect(getStatusTagClassSpy).toHaveBeenCalledWith('grey')
       expect(response.render).toHaveBeenCalledWith('sessions/show', {
         session: {
           ...session,
@@ -165,21 +180,25 @@ describe('SessionsController', () => {
           formattedLocation: location,
           appointmentSummaries: [
             {
-              ...appointmentSummary,
-              formattedOffender: offender,
-              path: paths.appointments.show({
+              title: { text: 'Sam Smith', classes: 'govuk-!-font-weight-bold' },
+              href: paths.appointments.show({
                 projectCode: session.projectCode,
                 appointmentId: appointmentSummary.id.toString(),
               }),
-              statusTagHtml,
-              withViewLink: true,
+              hint: { text: 'CRN123' },
+              status: {
+                tag: {
+                  text: 'Scheduled',
+                  classes: statusTagClass,
+                },
+              },
             },
           ],
         },
       })
     })
 
-    it('should render the session page with `withViewLink` as false if the offender is an LAO', async () => {
+    it('should not render a link if the offender is an LAO', async () => {
       const offenderMock: jest.Mock = Offender as unknown as jest.Mock<Offender>
       const offender = {
         name: 'Sam Smith',
@@ -188,7 +207,8 @@ describe('SessionsController', () => {
       }
       offenderMock.mockImplementation(() => offender)
 
-      const appointmentSummary = appointmentSummaryFactory.build({ contactOutcome: null })
+      const contactOutcome = contactOutcomeFactory.build({ name: 'Attended' })
+      const appointmentSummary = appointmentSummaryFactory.build({ contactOutcome })
       const session = sessionFactory.build({ appointmentSummaries: [appointmentSummary] })
 
       sessionService.getSession.mockResolvedValue(session)
@@ -202,8 +222,9 @@ describe('SessionsController', () => {
       const location = '12 Hampton Road'
       jest.spyOn(LocationUtils, 'locationToParagraph').mockReturnValue(location)
 
-      const statusTagHtml = '<strong>Scheduled</strong>'
-      jest.spyOn(AppointmentUtils, 'buildStatusTag').mockReturnValue(statusTagHtml)
+      const statusTagClass = 'govuk-tag--teal cpb-unset-max-width'
+      jest.spyOn(AppointmentUtils, 'getStatusColour').mockReturnValue('teal')
+      jest.spyOn(HtmlUtils, 'getStatusTagClass').mockReturnValue(statusTagClass)
 
       await requestHandler(request, response, next)
 
@@ -214,14 +235,15 @@ describe('SessionsController', () => {
           formattedLocation: location,
           appointmentSummaries: [
             {
-              ...appointmentSummary,
-              formattedOffender: offender,
-              path: paths.appointments.show({
-                projectCode: session.projectCode,
-                appointmentId: appointmentSummary.id.toString(),
-              }),
-              statusTagHtml,
-              withViewLink: false,
+              title: { text: 'Sam Smith', classes: 'govuk-!-font-weight-bold' },
+              href: undefined,
+              hint: { text: 'CRN123' },
+              status: {
+                tag: {
+                  text: 'Attended',
+                  classes: statusTagClass,
+                },
+              },
             },
           ],
         },
