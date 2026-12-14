@@ -8,11 +8,7 @@ import DataController from './shared/dataController'
 
 export const controllers = (services: Services) => {
   const sessionsController = new SessionsController(services.auditService, services.sessionService)
-  const indexController = new IndexController(
-    services.sessionService,
-    services.supervisorService,
-    services.providerService,
-  )
+  const indexController = new IndexController(services.sessionService, services.providerService)
   const dataController = new DataController(services.providerService)
 
   return {
