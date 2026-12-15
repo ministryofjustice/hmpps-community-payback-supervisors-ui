@@ -54,15 +54,15 @@ export default class IndexPage extends Page {
     })
   }
 
-  private getSessionItem(i: number) {
-    return cy.get('[data-cy=session-details] > li').eq(i)
-  }
-
   shouldContainPersonTextForSession(i: number) {
     this.getSessionItem(i).should('contain.text', 'person')
   }
 
   shouldContainPeopleTextForSession(i: number) {
     this.getSessionItem(i).should('contain.text', 'people')
+  }
+
+  private getSessionItem(i: number) {
+    return cy.get('[data-cy=session-details] > li').eq(i)
   }
 }

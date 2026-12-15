@@ -8,7 +8,7 @@ export default class SessionPage extends Page {
   offenders: OffenderFullDto[]
 
   constructor(private readonly session: SessionDto) {
-    super('Session details')
+    super(session.projectName)
     this.offenders = session.appointmentSummaries.map(appointment => appointment.offender as OffenderFullDto)
   }
 
@@ -19,17 +19,20 @@ export default class SessionPage extends Page {
   }
 
   clickOnAnAppointment() {
-    cy.get('a').contains('View').click()
+    this.getAppointmentItem(0).within(() => {
+      cy.get('a').click()
+    })
   }
 
   shouldShowSessionDetails() {
-    cy.get('[data-cy=project-details]')
-      .first()
-      .should('contain.text', this.session.projectName)
-      .and('contain.text', DateTimeFormats.isoDateToUIDate(this.session.date, { format: 'medium' }))
+    cy.get('.govuk-caption-xl').should(
+      'contain.text',
+      DateTimeFormats.isoDateToUIDate(this.session.date, { format: 'medium' }),
+    )
 
     const appointmentCount = this.session.appointmentSummaries.length
-    cy.get('h2').should('contain.text', `${appointmentCount} people scheduled on this session`)
+    const recordedCount = this.session.appointmentSummaries.filter(appointment => appointment.contactOutcome).length
+    cy.get('h2').should('contain.text', `${recordedCount} of ${appointmentCount} recorded`)
   }
 
   shouldShowAppointmentsForEachOffender() {
@@ -52,13 +55,13 @@ export default class SessionPage extends Page {
 
   shouldShowAppointmentsWithRestrictedAccess() {
     this.offenders.forEach((_offender, i) => {
-      cy.get('.govuk-list li').eq(i).find('h3').should('contain', 'Restricted access')
+      this.getAppointmentItem(i).should('contain', 'Restricted access')
     })
   }
 
   shouldShowAppointmentsWithNoLink() {
     this.offenders.forEach((_offender, i) => {
-      cy.get('.govuk-list li').eq(i).find('a').should('not.exist')
+      this.getAppointmentItem(i).find('a').should('not.exist')
     })
   }
 
@@ -67,5 +70,9 @@ export default class SessionPage extends Page {
       cy.get('li').contains(message)
     })
     this.shouldHaveErrorPageTitle()
+  }
+
+  private getAppointmentItem(i: number) {
+    return cy.get('[data-cy=appointments] > li').eq(i)
   }
 }

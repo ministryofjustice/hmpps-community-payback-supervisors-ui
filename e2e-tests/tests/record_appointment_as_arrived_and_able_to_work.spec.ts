@@ -24,8 +24,7 @@ test('Record an appointment as arrived and able to work', async ({ page, supervi
   await homePage.clickViewDetailsForProject(testData.project.name)
 
   const sessionPage = new SessionPage(page)
-  await sessionPage.expect.toBeOnThePage()
-  await sessionPage.expect.toShowSessionDetails(testData)
+  await sessionPage.expect.toBeOnThePage(testData.project.name)
   await sessionPage.clickOnAnAppointmentForPerson(person.getFullName())
 
   const appointmentPage = new AppointmentPage(page)
@@ -63,7 +62,7 @@ test('Record an appointment as arrived and able to work', async ({ page, supervi
   await confirmCompletedPage.expect.toBeOnThePage()
 
   await confirmCompletedPage.clickLinkToSessionPage()
-  await sessionPage.expect.toBeOnThePage()
+  await sessionPage.expect.toBeOnThePage(testData.project.name)
 
   await sessionPage.expect.appointmentToHaveStatus(person.getFullName(), 'Attended \u2013 complied')
 
