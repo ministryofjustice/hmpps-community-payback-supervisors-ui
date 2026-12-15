@@ -1,5 +1,5 @@
 import { AppointmentDto, ContactOutcomeDto } from '../../@types/shared'
-import { GovUkSummaryListItem, LinkItem, unpaidWorkItem } from '../../@types/user-defined'
+import { GovUkSummaryListItem, LinkItem, UnpaidWorkItem } from '../../@types/user-defined'
 import config from '../../config'
 import Offender from '../../models/offender'
 import paths from '../../paths'
@@ -17,7 +17,7 @@ interface ViewData {
   statusTagHtml: string
   pickupDetails: Array<GovUkSummaryListItem>
   canBeUpdated: boolean
-  unpaidWorkHoursItems: unpaidWorkItem[]
+  unpaidWorkHoursItems: UnpaidWorkItem[]
   otherRequirementsText?: string
 }
 
@@ -25,7 +25,7 @@ export default class AppointmentShowDetailsPage {
   viewData(
     appointment: AppointmentDto,
     contactOutcome: ContactOutcomeDto,
-    unpaidWorkHoursItems: unpaidWorkItem[],
+    unpaidWorkHoursItems: UnpaidWorkItem[],
     otherRequirementsText?: string,
   ): ViewData {
     return {

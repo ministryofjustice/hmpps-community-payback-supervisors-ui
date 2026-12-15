@@ -41,11 +41,12 @@ export interface LinkItem {
   href: string
 }
 
-export interface unpaidWorkItem {
+export interface UnpaidWorkItem {
   key: string
   value: string
   containerClassList: string
   cardClassList?: string
+  hint?: string
 }
 
 export interface AuditParams {

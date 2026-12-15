@@ -88,6 +88,10 @@ export default class AppointmentPage extends Page {
     this.hoursCredited.notExist()
   }
 
+  shouldShowEteHoursRemainingText(text: string) {
+    this.hoursRemaining.shouldContainText(text)
+  }
+
   shouldShowOtherRequirementsText(text: string) {
     cy.get('.govuk-inset-text').should('contain.text', text)
   }
