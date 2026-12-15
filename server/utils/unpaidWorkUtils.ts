@@ -1,4 +1,5 @@
 import { CommonUnpaidWorkDetailsDto } from '../@types/shared'
+import { UnpaidWorkItem } from '../@types/user-defined'
 import DateTimeFormats from './dateTimeUtils'
 
 export interface UnpaidWorkHoursDetails {
@@ -40,9 +41,21 @@ export default class UnpaidWorkUtils {
       : `There are ${otherRequirements.length} other requirements remaining (${totalHoursRemaining})`
   }
 
-  static unpaidWorkHoursCardList(
-    unpaidWorkDetails: CommonUnpaidWorkDetailsDto,
-  ): Array<{ key: string; value: string; containerClassList: string; cardClassList?: string }> {
+  static eteHoursRemainingText(details: CommonUnpaidWorkDetailsDto): string | undefined {
+    if (details.remainingMinutes <= 0 || details.remainingEteMinutes <= 0) {
+      return undefined
+    }
+
+    const eteText = 'can be used for education, training and employment (ETE)'
+
+    if (details.remainingEteMinutes >= details.remainingMinutes) {
+      return `${DateTimeFormats.totalMinutesToHumanReadableHoursAndMinutes(details.remainingMinutes)} ${eteText}`
+    }
+
+    return `Up to ${DateTimeFormats.totalMinutesToHumanReadableHoursAndMinutes(details.remainingEteMinutes)} ${eteText}`
+  }
+
+  static unpaidWorkHoursCardList(unpaidWorkDetails: CommonUnpaidWorkDetailsDto): Array<UnpaidWorkItem> {
     const formattedHours = this.unpaidWorkHoursDetails(unpaidWorkDetails)
 
     const containerClassList = 'card-group__item'
@@ -52,6 +65,7 @@ export default class UnpaidWorkUtils {
         value: formattedHours.totalHoursRemaining,
         containerClassList: `${containerClassList}-main`,
         cardClassList: `card--highlight-blue`,
+        hint: this.eteHoursRemainingText(unpaidWorkDetails),
       },
       {
         key: 'Hours ordered',

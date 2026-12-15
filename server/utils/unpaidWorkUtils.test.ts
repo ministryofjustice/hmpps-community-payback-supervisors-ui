@@ -66,4 +66,57 @@ describe('UnpaidWorkUtils', () => {
       )
     })
   })
+
+  describe('eteHoursRemainingText', () => {
+    it('returns the hours remaining when ETE remaining covers all of the hours remaining', () => {
+      const details = unpaidWorkDetailsFactory.build({ remainingMinutes: 270, remainingEteMinutes: 300 })
+
+      expect(UnpaidWorkUtils.eteHoursRemainingText(details)).toEqual(
+        '4 hours 30 minutes can be used for education, training and employment (ETE)',
+      )
+    })
+
+    it('returns the ETE hours remaining when it is less than the hours remaining', () => {
+      const details = unpaidWorkDetailsFactory.build({ remainingMinutes: 18000, remainingEteMinutes: 5400 })
+
+      expect(UnpaidWorkUtils.eteHoursRemainingText(details)).toEqual(
+        'Up to 90 hours can be used for education, training and employment (ETE)',
+      )
+    })
+
+    it('returns undefined when there are no hours remaining', () => {
+      const details = unpaidWorkDetailsFactory.build({ remainingMinutes: 0, remainingEteMinutes: 300 })
+
+      expect(UnpaidWorkUtils.eteHoursRemainingText(details)).toBeUndefined()
+    })
+
+    it('returns undefined when there are no ETE hours remaining', () => {
+      const details = unpaidWorkDetailsFactory.build({ remainingMinutes: 270, remainingEteMinutes: 0 })
+
+      expect(UnpaidWorkUtils.eteHoursRemainingText(details)).toBeUndefined()
+    })
+  })
+
+  describe('unpaidWorkHoursCardList', () => {
+    it('adds the ETE hours remaining text to the hours remaining card only', () => {
+      const details = unpaidWorkDetailsFactory.build({
+        requiredMinutes: 300,
+        completedMinutes: 30,
+        remainingMinutes: 270,
+        remainingEteMinutes: 300,
+      })
+
+      const [hoursRemaining, hoursOrdered, hoursCredited] = UnpaidWorkUtils.unpaidWorkHoursCardList(details)
+
+      expect(hoursRemaining).toEqual(
+        expect.objectContaining({
+          key: 'Hours remaining',
+          value: '4 hours 30 minutes',
+          hint: '4 hours 30 minutes can be used for education, training and employment (ETE)',
+        }),
+      )
+      expect(hoursOrdered.hint).toBeUndefined()
+      expect(hoursCredited.hint).toBeUndefined()
+    })
+  })
 })

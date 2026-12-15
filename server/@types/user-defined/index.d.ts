@@ -46,6 +46,7 @@ export interface UnpaidWorkItem {
   value: string
   containerClassList: string
   cardClassList?: string
+  hint?: string
 }
 
 export interface AuditParams {
