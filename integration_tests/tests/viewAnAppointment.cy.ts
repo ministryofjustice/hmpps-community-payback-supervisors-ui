@@ -80,7 +80,11 @@ context('viewAnAppointment', () => {
     const appointment = appointmentFactory.build({ pickUpData: pickupDataFactory.build({ time: '09:00' }) })
     cy.task('stubFindAppointment', { appointment })
 
-    const unpaidWorkDetails = unpaidWorkDetailsFactory.build({ eventNumber: appointment.deliusEventNumber })
+    const unpaidWorkDetails = unpaidWorkDetailsFactory.build({
+      eventNumber: appointment.deliusEventNumber,
+      remainingMinutes: 18000,
+      remainingEteMinutes: 5400,
+    })
     const caseDetailsSummary = caseDetailsFactory.build({
       offender: appointment.offender,
       unpaidWorkDetails: [unpaidWorkDetails],
@@ -95,6 +99,11 @@ context('viewAnAppointment', () => {
     appointmentPage.shouldShowOffenderDetails(appointment.offender)
     appointmentPage.shouldShowStatus('Scheduled')
     appointmentPage.shouldShowTimeComponents()
+
+    // And I should see the ETE hours remaining
+    appointmentPage.shouldShowEteHoursRemainingText(
+      'Up to 90 hours can be used for education, training and employment (ETE)',
+    )
 
     // And I should not see any other requirements
     appointmentPage.shouldNotShowOtherRequirementsText()

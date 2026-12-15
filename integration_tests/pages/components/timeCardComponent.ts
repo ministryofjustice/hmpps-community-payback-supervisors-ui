@@ -9,6 +9,10 @@ export default class TimeCardComponent {
     return this.component.should('not.exist')
   }
 
+  shouldContainText(text: string) {
+    return this.component.should('contain.text', text)
+  }
+
   private get component() {
     return cy.get('.govuk-summary-card').filter(`:contains(${this.title})`)
   }

@@ -13,6 +13,9 @@
         </div>
         <div class="govuk-summary-card__content">
           <p class="govuk-summary-card__title">{{item.value}}</p>
+          {% if item.hint %}
+            <p class="govuk-hint">{{ item.hint }}</p>
+          {% endif %}
         </div>
       </div>
     </li>
