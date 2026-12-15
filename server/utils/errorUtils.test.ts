@@ -61,6 +61,7 @@ describe('errorUtils', () => {
       expect(result).toBeUndefined()
     })
 
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     it.each([null, undefined])('returns undefined if passed null or undefined', (list?: Array<string>) => {
       const result = generateErrorTextList(list)
       expect(result).toBeUndefined()
@@ -111,6 +112,7 @@ describe('errorUtils', () => {
 
     it('builds a message from the code of issues without a message', () => {
       const issues: Array<ApiResponseIssue> = [
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         { field: '', code: 'NOTES_TOO_LONG', data: undefined },
         { field: '', code: 'CREDITED_TIME_EXCEEDS_REMAINING_REQUIREMENT_TIME', data: { timeToCredit: 'PT2H' } },
       ]
@@ -273,6 +275,7 @@ describe('errorUtils', () => {
       },
     )
 
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     it.each([500, undefined])('throws error when responseStatus is %s', (responseStatus: number) => {
       const error = Object.assign(new SanitisedError<ErrorResponse>(), {
         responseStatus,

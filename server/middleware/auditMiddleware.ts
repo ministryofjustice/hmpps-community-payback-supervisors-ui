@@ -18,6 +18,7 @@ type RedirectAuditMatcher = { keys: Key[]; auditEvent: string; regExp: RegExp }
 
 export const auditMiddleware = (handler: RequestHandler, auditEventSpec?: AuditEventSpec) => {
   if (auditEventSpec) {
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     const redirectMatchers: Array<RedirectAuditMatcher> = auditEventSpec.redirectAuditEventSpecs?.map(
       ({ path, auditEvent: redirectAuditEvent }) => {
         const parsedRegex = pathToRegexp(path)
@@ -97,11 +98,13 @@ const wrapHandler =
         await auditClient.sendAuditMessage(params)
       }
 
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       if (redirectAuditEvent) {
         const params = {
           action: redirectAuditEvent,
           username: userUuid,
           details: {
+            // strictNullChecks-todo -- From initial strictNullChecks audit
             ...redirectParams,
             ...additionalMetadata,
           },

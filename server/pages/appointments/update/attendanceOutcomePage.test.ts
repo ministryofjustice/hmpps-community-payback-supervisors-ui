@@ -168,6 +168,7 @@ describe('AttendanceOutcomePage', () => {
 
       it('should return query values if there are errors', () => {
         const page = new AttendanceOutcomePage({
+          // strictNullChecks-todo -- From initial strictNullChecks audit
           query: { attendanceOutcome: null },
           appointment,
           contactOutcomes,

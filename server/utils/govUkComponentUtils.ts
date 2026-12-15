@@ -11,6 +11,7 @@ export type SummaryListBuildOptions = {
 export default class GovUKComponentUtils {
   static summaryListRowsWithAndWithoutActions(items: Array<GovUkSummaryListItem>) {
     return items.map(item => {
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       if (item.actions?.items?.length > 0) {
         return item
       }

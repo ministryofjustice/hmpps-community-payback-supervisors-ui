@@ -28,6 +28,7 @@ export default class ComplianceReviewPage extends ReviewPage {
         projectCode: this.appointment.projectCode,
         appointmentId: this.appointment.id.toString(),
       }),
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       { form: this.formId },
     )
 
@@ -36,6 +37,7 @@ export default class ComplianceReviewPage extends ReviewPage {
         projectCode: this.appointment.projectCode,
         appointmentId: this.appointment.id.toString(),
       }),
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       { form: this.formId },
     )
 
@@ -44,6 +46,7 @@ export default class ComplianceReviewPage extends ReviewPage {
         projectCode: this.appointment.projectCode,
         appointmentId: this.appointment.id.toString(),
       }),
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       { form: this.formId },
     )
 
@@ -52,6 +55,7 @@ export default class ComplianceReviewPage extends ReviewPage {
         projectCode: this.appointment.projectCode,
         appointmentId: this.appointment.id.toString(),
       }),
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       { form: this.formId },
     )
 
@@ -65,6 +69,7 @@ export default class ComplianceReviewPage extends ReviewPage {
         projectCode: appointment.projectCode,
       }),
       {
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         form: this.formId,
       },
     )
@@ -78,9 +83,11 @@ export default class ComplianceReviewPage extends ReviewPage {
       'Start time': { value: this.formData?.startTime, changeUrl: this.startTimeBackPath },
       'End time': { value: this.formData?.endTime, changeUrl: this.endTimeBackPath },
       Compliance: {
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         value: `Work quality - ${fmtLabel(this.formData?.attendanceData.workQuality)} <br> Behaviour - ${fmtLabel(this.formData?.attendanceData.behaviour)}`,
         changeUrl: this.changeUrl,
       },
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       Notes: { value: this.formData.notes, changeUrl: this.notesUrl },
       Sensitive: {
         value: this.formData.sensitive ? 'Yes' : 'No',

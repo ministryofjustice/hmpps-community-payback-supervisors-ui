@@ -21,11 +21,13 @@ const auditConfig = () => {
     queueUrl: get(
       'AUDIT_SQS_QUEUE_URL',
       'http://localhost:4566/000000000000/mainQueue',
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       auditEnabled && requiredInProduction,
     ),
     serviceName: get(
       'AUDIT_SERVICE_NAME',
       'hmpps-community-payback-supervisors-ui',
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       auditEnabled && requiredInProduction,
     ),
     region: get('AUDIT_SQS_REGION', 'eu-west-2'),
@@ -48,6 +50,7 @@ export default {
   redis: {
     enabled: get('REDIS_ENABLED', 'false', requiredInProduction) === 'true',
     host: get('REDIS_HOST', 'localhost', requiredInProduction),
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     port: parseInt(process.env.REDIS_PORT, 10) || 6379,
     password: process.env.REDIS_AUTH_TOKEN,
     tls_enabled: get('REDIS_TLS_ENABLED', 'false'),

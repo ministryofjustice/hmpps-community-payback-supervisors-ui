@@ -8,6 +8,7 @@ describe('Audit service', () => {
   let auditService: AuditService
 
   beforeEach(() => {
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     auditClient = new AuditClient(null) as jest.Mocked<AuditClient>
     auditService = new AuditService(auditClient)
   })

@@ -15,6 +15,7 @@ export default class AppointmentFormService {
 
   getForm(formId: string, username: string): Promise<AppointmentOutcomeForm> {
     const formKey = this.getFormKey(formId)
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     return this.formClient.find<AppointmentOutcomeForm>(formKey, username)
   }
 

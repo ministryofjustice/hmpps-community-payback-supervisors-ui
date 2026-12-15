@@ -59,6 +59,7 @@ describe('AppointmentShowDetailsPage', () => {
 
         const page = new AppointmentShowDetailsPage()
         const otherRequirementsText = 'There is 1 other requirement remaining (20 hours)'
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         const result = page.viewData(appointment, null, unpaidWorkHoursItems, otherRequirementsText)
         const { projectCode, date, id } = appointment
         expect(result).toEqual({
@@ -137,6 +138,7 @@ describe('AppointmentShowDetailsPage', () => {
 
         const page = new AppointmentShowDetailsPage()
         const otherRequirementsText = 'There is 1 other requirement remaining (20 hours)'
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         const result = page.viewData(appointment, null, unpaidWorkHoursItems, otherRequirementsText)
         const { projectCode, date, id } = appointment
         expect(result).toEqual({
@@ -190,6 +192,7 @@ describe('AppointmentShowDetailsPage', () => {
           },
         ]
         const page = new AppointmentShowDetailsPage()
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         const result = page.viewData(appointment, null, unpaidWorkHoursItems)
         const { projectCode, id } = appointment
 
@@ -310,6 +313,7 @@ describe('AppointmentShowDetailsPage', () => {
           },
         ]
         const page = new AppointmentShowDetailsPage()
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         const result = page.viewData(appointment, null, unpaidWorkHoursItems)
 
         expect(result.canBeUpdated).toBe(true)
@@ -344,6 +348,7 @@ describe('AppointmentShowDetailsPage', () => {
           },
         ]
         const page = new AppointmentShowDetailsPage()
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         const result = page.viewData(appointment, null, unpaidWorkHoursItems)
 
         expect(result.canBeUpdated).toBe(true)
@@ -376,6 +381,7 @@ describe('AppointmentShowDetailsPage', () => {
           },
         ]
         const page = new AppointmentShowDetailsPage()
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         const result = page.viewData(appointment, null, unpaidWorkHoursItems)
 
         expect(result.canBeUpdated).toBe(false)
@@ -410,6 +416,7 @@ describe('AppointmentShowDetailsPage', () => {
           },
         ]
         const page = new AppointmentShowDetailsPage()
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         const result = page.viewData(appointment, null, unpaidWorkHoursItems)
 
         expect(result.canBeUpdated).toBe(false)
@@ -437,6 +444,7 @@ describe('AppointmentShowDetailsPage', () => {
         jest.replaceProperty(config, 'featureFlags', { ...config.featureFlags, displayHoursDetailsEnabled: false })
 
         const page = new AppointmentShowDetailsPage()
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         const result = page.viewData(appointment, null, null)
         const { projectCode, date, id } = appointment
         expect(result).toEqual({

@@ -29,7 +29,9 @@ test('deliusData', async ({ page, team, testCount, canCreateNewPops, existingPop
       name: upwProject.projectName,
       code: upwProject.projectCode,
       availability: {
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         startTime: upwProject.projectAvailability.startTime,
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         endTime: upwProject.projectAvailability.endTime,
       },
     },

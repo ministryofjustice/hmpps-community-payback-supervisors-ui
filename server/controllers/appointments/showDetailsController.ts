@@ -51,6 +51,7 @@ export default class ShowDetailsController {
 
       res.render(
         'appointments/show',
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         page.viewData(appointment, contactOutcome, unpaidWorkHoursItems, otherRequirementsText),
       )
     }

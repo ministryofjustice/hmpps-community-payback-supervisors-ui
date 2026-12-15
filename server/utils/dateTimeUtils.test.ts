@@ -101,6 +101,7 @@ describe('DateTimeFormats', () => {
       ['01:0l', false],
       ['17:00', true],
       ['17:00:45', true],
+      // strictNullChecks-todo -- From initial strictNullChecks audit
     ])('returns false if not valid 24 hour time', (time: string, expected: boolean) => {
       expect(DateTimeFormats.isValidTime(time)).toEqual(expected)
     })

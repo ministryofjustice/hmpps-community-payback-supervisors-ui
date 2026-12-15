@@ -5,6 +5,7 @@ import OffenderService from './offenderService'
 jest.mock('../data/offenderClient')
 
 describe('OffenderService', () => {
+  // strictNullChecks-todo -- From initial strictNullChecks audit
   const offenderClient = new OffenderClient(null) as jest.Mocked<OffenderClient>
   let offenderService: OffenderService
 

@@ -46,6 +46,7 @@ describe('authorisationMiddleware', () => {
   it('should return next when no required roles', async () => {
     const res = createResWithToken({ authorities: [] })
 
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     await authorisationMiddleware()(req, res, next)
 
     expect(next).toHaveBeenCalled()
@@ -55,6 +56,7 @@ describe('authorisationMiddleware', () => {
   it('should redirect when user has no authorised roles', async () => {
     const res = createResWithToken({ authorities: [] })
 
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     await authorisationMiddleware(['SOME_REQUIRED_ROLE'])(req, res, next)
 
     expect(next).not.toHaveBeenCalled()
@@ -66,6 +68,7 @@ describe('authorisationMiddleware', () => {
 
     const res = createResWithToken({ authorities: ['ROLE_SOME_REQUIRED_ROLE'] })
 
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     await authorisationMiddleware(['ROLE_SOME_REQUIRED_ROLE'])(req, res, next)
 
     expect(next).not.toHaveBeenCalled()
@@ -77,6 +80,7 @@ describe('authorisationMiddleware', () => {
 
     const res = createResWithToken({ authorities: [] })
 
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     await authorisationMiddleware(['SOME_REQUIRED_ROLE'])(req, res, next)
 
     expect(next).not.toHaveBeenCalled()
@@ -86,6 +90,7 @@ describe('authorisationMiddleware', () => {
   it('should return next when user has authorised role', async () => {
     const res = createResWithToken({ authorities: ['ROLE_SOME_REQUIRED_ROLE'] })
 
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     await authorisationMiddleware(['SOME_REQUIRED_ROLE'])(req, res, next)
 
     expect(next).toHaveBeenCalled()
@@ -95,6 +100,7 @@ describe('authorisationMiddleware', () => {
   it('should return next when user has authorised role and middleware created with ROLE_ prefix', async () => {
     const res = createResWithToken({ authorities: ['ROLE_SOME_REQUIRED_ROLE'] })
 
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     await authorisationMiddleware(['ROLE_SOME_REQUIRED_ROLE'])(req, res, next)
 
     expect(next).toHaveBeenCalled()

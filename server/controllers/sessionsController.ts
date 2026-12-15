@@ -63,6 +63,7 @@ export default class SessionsController {
           status: {
             tag: {
               text: appointment.contactOutcome?.name ?? 'Scheduled',
+              // strictNullChecks-todo -- From initial strictNullChecks audit
               classes: HtmlUtils.getStatusTagClass(AppointmentUtils.getStatusColour(appointment.contactOutcome)),
             },
           },

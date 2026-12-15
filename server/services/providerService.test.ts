@@ -5,6 +5,7 @@ import ProviderService from './providerService'
 jest.mock('../data/providerClient')
 
 describe('ProviderService', () => {
+  // strictNullChecks-todo -- From initial strictNullChecks audit
   const providerClient = new ProviderClient(null) as jest.Mocked<ProviderClient>
   let providerService: ProviderService
 

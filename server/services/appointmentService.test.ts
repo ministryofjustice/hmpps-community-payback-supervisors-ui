@@ -6,6 +6,7 @@ import AppointmentService from './appointmentService'
 jest.mock('../data/appointmentClient')
 
 describe('AppointmentService', () => {
+  // strictNullChecks-todo -- From initial strictNullChecks audit
   const appointmentClient = new AppointmentClient(null) as jest.Mocked<AppointmentClient>
   let appointmentService: AppointmentService
 

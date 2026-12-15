@@ -44,7 +44,9 @@ export default class CompliancePage extends BaseAppointmentUpdatePage<Body> {
       ...form,
       attendanceData: {
         ...appointment.attendanceData,
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         workQuality: this.query.workQuality,
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         behaviour: this.query.behaviour,
       },
     }

@@ -7,6 +7,7 @@ import pagedMetadataFactory from '../testutils/factories/pagedMetadataFactory'
 jest.mock('../data/sessionClient')
 
 describe('ProviderService', () => {
+  // strictNullChecks-todo -- From initial strictNullChecks audit
   const sessionClient = new SessionClient(null) as jest.Mocked<SessionClient>
   let sessionService: SessionService
 

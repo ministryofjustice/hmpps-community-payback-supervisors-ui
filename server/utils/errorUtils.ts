@@ -40,6 +40,7 @@ export const errorHasStatus = (error: HTTPError | SanitisedError, status: number
 }
 
 export const generateErrorTextList = (errorMessages?: Array<string> | undefined) =>
+  // strictNullChecks-todo -- From initial strictNullChecks audit
   errorMessages?.length > 0 ? errorMessages.map((error: string) => ({ text: error })) : undefined
 
 export const getApiIssueMessages = (issues: Array<ApiResponseIssue> = []): Array<string> => issues.map(apiIssueMessage)
