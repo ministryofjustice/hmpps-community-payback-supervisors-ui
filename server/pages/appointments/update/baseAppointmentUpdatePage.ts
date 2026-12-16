@@ -12,6 +12,7 @@ export interface AppointmentUpdatePageViewData {
 export default abstract class BaseAppointmentUpdatePage<TBody> {
   validationErrors: ValidationErrors<TBody> = {}
 
+  // strictNullChecks-todo -- From initial strictNullChecks audit
   hasErrors: boolean
 
   validate(...args: Array<unknown>) {

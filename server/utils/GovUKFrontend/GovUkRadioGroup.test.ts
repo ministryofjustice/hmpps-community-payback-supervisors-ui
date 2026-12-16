@@ -33,6 +33,7 @@ describe('GovUkRadioGroup', () => {
       })
 
       it('should not flag an option as checked if checked value is null', () => {
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         expect(GovUkRadioGroup.yesNoItems({ checkedValue: null })).toStrictEqual([
           { text: 'Yes', value: 'yes', checked: false },
           { text: 'No', value: 'no', checked: false },
@@ -46,6 +47,7 @@ describe('GovUkRadioGroup', () => {
       ['yes', true],
       ['no', false],
       [null, null],
+      // strictNullChecks-todo -- From initial strictNullChecks audit
     ] as const)('returns %s given %s', (returnValue: YesOrNo | null, value: boolean) => {
       const result = GovUkRadioGroup.determineCheckedValue(value)
 
@@ -68,7 +70,9 @@ describe('GovUkRadioGroup', () => {
       ['no', false],
       [undefined, null],
       [null, null],
+      // strictNullChecks-todo -- From initial strictNullChecks audit
     ] as const)('returns boolean or null value from selected', (selected: YesOrNo | null, value: boolean | null) => {
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       const result = GovUkRadioGroup.nullableValueFromYesOrNoItem(selected)
       expect(result).toEqual(value)
     })

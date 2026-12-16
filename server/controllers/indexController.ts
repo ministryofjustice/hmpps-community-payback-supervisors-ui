@@ -67,6 +67,7 @@ export default class indexController {
         })
       }
 
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       const sessionResponse = await this.sessionService.getFilteredSessions(username, teamCode, date.toString())
 
       const sessions = this.buildSessionItems(sessionResponse)
@@ -86,6 +87,7 @@ export default class indexController {
         sessions,
         heading: {
           title,
+          // strictNullChecks-todo -- From initial strictNullChecks audit
           description: DateTimeFormats.isoDateToUIDate(MojDateInput.toIsoDate(date.toString())),
         },
       })

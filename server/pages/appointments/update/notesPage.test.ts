@@ -184,6 +184,7 @@ describe('NotesPage', () => {
 
     describe('notes', () => {
       it('should not have any errors if no notes value', () => {
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         page = new NotesPage({ action, query: { notes: null }, appointment })
         page.validate()
 

@@ -24,7 +24,9 @@ export default class ComplianceController {
 
       setCrnAuditSubject(res, appointment.offender.crn)
 
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       const page = new CompliancePage(action, formId, {})
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       const formData = await this.appointmentFormService.getForm(formId, res.locals.user.username)
 
       return res.render('appointments/update/compliance', page.viewData(appointment, formData))
@@ -43,7 +45,9 @@ export default class ComplianceController {
 
       setCrnAuditSubject(res, appointment.offender.crn)
 
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       const page = new CompliancePage(action, formId, _req.body)
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       const formData = await this.appointmentFormService.getForm(formId, res.locals.user.username)
 
       page.validate()
@@ -57,6 +61,7 @@ export default class ComplianceController {
       }
 
       const toSave = page.updateForm(appointment, formData)
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       await this.appointmentFormService.saveForm(formId, res.locals.user.username, toSave)
 
       return res.redirect(page.nextPath(appointmentParams.projectCode, appointmentParams.appointmentId))

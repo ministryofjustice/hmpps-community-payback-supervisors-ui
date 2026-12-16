@@ -35,6 +35,7 @@ export type ReviewQuery = {
 } & AppointmentUpdateQuery
 
 export default class ReviewPage extends BaseAppointmentUpdatePage<Body> {
+  // strictNullChecks-todo -- From initial strictNullChecks audit
   protected changeUrl: string
 
   formId: string | undefined
@@ -63,6 +64,7 @@ export default class ReviewPage extends BaseAppointmentUpdatePage<Body> {
         projectCode: appointment.projectCode,
       }),
       {
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         form: this.query.form,
       },
     )
@@ -75,6 +77,7 @@ export default class ReviewPage extends BaseAppointmentUpdatePage<Body> {
         projectCode: appointment.projectCode,
       }),
       {
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         form: this.query.form,
       },
     )
@@ -115,6 +118,7 @@ export default class ReviewPage extends BaseAppointmentUpdatePage<Body> {
         projectCode: appointment.projectCode,
         appointmentId: appointment.id.toString(),
       }),
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       { form: this.query.form },
     )
 
@@ -169,6 +173,7 @@ export default class ReviewPage extends BaseAppointmentUpdatePage<Body> {
         startTime: formData.startTime,
         endTime: formData.endTime,
         contactOutcomeCode: formData.contactOutcomeCode,
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         attendanceData: {
           ...appointment.attendanceData,
           ...formData.attendanceData,
@@ -185,6 +190,7 @@ export default class ReviewPage extends BaseAppointmentUpdatePage<Body> {
   }
 
   protected pathWithFormId(path: string): string {
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     return pathWithQuery(path, { form: this.formId })
   }
 }

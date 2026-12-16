@@ -4,6 +4,7 @@ import ExampleService from './exampleService'
 jest.mock('../data/exampleApiClient')
 
 describe('ExampleService', () => {
+  // strictNullChecks-todo -- From initial strictNullChecks audit
   const exampleApiClient = new ExampleApiClient(null) as jest.Mocked<ExampleApiClient>
   let exampleService: ExampleService
 

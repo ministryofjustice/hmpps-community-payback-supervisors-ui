@@ -9,7 +9,9 @@ export default class GovUkSelectInput {
     selectedValue?: string,
   ): Array<GovUkSelectOption> => {
     const options = items.map(item => ({
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       text: item[textKey].toString(),
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       value: item[valueKey].toString(),
       selected: selectedValue === item[valueKey],
     }))

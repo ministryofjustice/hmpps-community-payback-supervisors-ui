@@ -35,10 +35,12 @@ export default class sessionIndexPage {
   }
 
   searchValues(): SearchValues {
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     const date = MojDateInput.toIsoDate(this.query.date)
     return {
       startDate: date,
       endDate: date,
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       teamCode: this.query.team,
     }
   }

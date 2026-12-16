@@ -43,14 +43,17 @@ export default class ReviewController {
 
       setCrnAuditSubject(res, appointment.offender.crn)
 
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       const formData = await this.appointmentFormService.getForm(formId, res.locals.user.username)
       const contactOutcome = await this.referenceDataService.getContactOutcome(
         res.locals.user.username,
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         action === 'absent' ? ReferenceDataService.UnacceptableAbsenceOutcomeCode : formData.contactOutcomeCode,
       )
 
       const { reviewPageData } = this.getReviewPageAndViewData(
         action,
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         contactOutcome,
         { ..._req.body, form: formId, alertPractitioner: _req.query.alertPractitioner?.toString() },
         appointment,
@@ -74,15 +77,18 @@ export default class ReviewController {
 
       setCrnAuditSubject(res, appointment.offender.crn)
 
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       const formData = await this.appointmentFormService.getForm(formId, res.locals.user.username)
 
       const contactOutcome = await this.referenceDataService.getContactOutcome(
         res.locals.user.username,
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         action === 'absent' ? ReferenceDataService.UnacceptableAbsenceOutcomeCode : formData.contactOutcomeCode,
       )
 
       const { reviewPage, reviewPageData } = this.getReviewPageAndViewData(
         action,
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         contactOutcome,
         { ...req.body, form: formId },
         appointment,
@@ -125,6 +131,7 @@ export default class ReviewController {
               projectCode: appointment.projectCode,
               appointmentId: appointmentParams.appointmentId,
             }),
+            // strictNullChecks-todo -- From initial strictNullChecks audit
             { form: formId, ...{ alertPractitioner: req.body.alertPractitioner } },
           ),
           {

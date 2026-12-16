@@ -126,6 +126,7 @@ describe('EndTimePage', () => {
       jest.restoreAllMocks()
     })
     describe('when endTime is not present', () => {
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       it.each([null, undefined, ''])('has errors should be true', (time?: string) => {
         const page = new EndTimePage(action, formId, { time })
         page.validate(form.startTime)
@@ -133,6 +134,7 @@ describe('EndTimePage', () => {
         expect(page.hasErrors).toEqual(true)
       })
 
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       it.each([null, undefined, ''])('validation errors should include error', (time?: string) => {
         const page = new EndTimePage(action, formId, { time })
         page.validate(form.startTime)

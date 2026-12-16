@@ -80,6 +80,7 @@ describe('SessionsController', () => {
               hint: { text: 'CRN123' },
               status: {
                 tag: {
+                  // strictNullChecks-todo -- From initial strictNullChecks audit
                   text: appointmentSummary.contactOutcome.name,
                   classes: statusTagClass,
                 },
@@ -294,6 +295,7 @@ describe('SessionsController', () => {
                 appointmentId: appointmentSummary.id.toString(),
               }),
               hint: { text: 'CRN123' },
+              // strictNullChecks-todo -- From initial strictNullChecks audit
               status: { tag: { text: appointmentSummary.contactOutcome.name, classes: 'status-class' } },
             },
           ],

@@ -5,6 +5,7 @@ import ReferenceDataService from './referenceDataService'
 jest.mock('../data/referenceDataClient')
 
 describe('ReferenceDataService', () => {
+  // strictNullChecks-todo -- From initial strictNullChecks audit
   const referenceDataClient = new ReferenceDataClient(null) as jest.Mocked<ReferenceDataClient>
   let referenceDataService: ReferenceDataService
 

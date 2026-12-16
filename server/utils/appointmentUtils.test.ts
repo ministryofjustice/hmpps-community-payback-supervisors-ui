@@ -52,6 +52,7 @@ describe('AppointmentUtils', () => {
         (outcome: ContactOutcomeDto) => outcome.name,
         'teal',
       ],
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       [null, 'Scheduled', 'grey'],
     ]
 

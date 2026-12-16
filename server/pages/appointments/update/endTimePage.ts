@@ -61,6 +61,7 @@ export default class EndTimePage extends BaseAppointmentUpdatePage<Body> {
   updatedFormData(formData: AppointmentOutcomeForm): AppointmentOutcomeForm {
     return {
       ...formData,
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       endTime: this.query.time,
     }
   }
@@ -71,6 +72,7 @@ export default class EndTimePage extends BaseAppointmentUpdatePage<Body> {
 
     return {
       ...commonViewData,
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       time: hasFormBody ? this.query.time : DateTimeFormats.stripTime(formData.endTime),
       question: 'Log end time',
       documentTitle: 'Log end time',

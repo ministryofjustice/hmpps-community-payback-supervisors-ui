@@ -132,6 +132,7 @@ describe('StartTimePage', () => {
     })
 
     describe('when startTime is not present', () => {
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       it.each([null, undefined, ''])('should return true', (time?: string) => {
         const page = new StartTimePage(action, formId, { time })
         page.validate(appointment)
@@ -139,6 +140,7 @@ describe('StartTimePage', () => {
         expect(page.hasErrors).toEqual(true)
       })
 
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       it.each([null, undefined, ''])('should return true', (time?: string) => {
         const page = new StartTimePage(action, formId, { time })
         page.validate(appointment)

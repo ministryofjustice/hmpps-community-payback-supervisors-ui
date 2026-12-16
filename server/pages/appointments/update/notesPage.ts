@@ -81,6 +81,7 @@ export default class NotesPage extends BaseAppointmentUpdatePage<Body> {
       ...this.commonViewData(this.appointment),
       form: this.formId,
       notes: this.query.notes || form.notes,
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       isSensitive: this.query.isSensitive === 'true' || form.sensitive,
       showIsSensitiveQuestion: this.appointment.sensitive !== true,
     }
@@ -115,6 +116,7 @@ export default class NotesPage extends BaseAppointmentUpdatePage<Body> {
   }
 
   protected pathWithFormId(path: string): string {
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     return pathWithQuery(path, { form: this.formId })
   }
 }

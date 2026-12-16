@@ -5,6 +5,7 @@ import SupervisorService from './supervisorService'
 jest.mock('../data/supervisorClient')
 
 describe('SupervisorService', () => {
+  // strictNullChecks-todo -- From initial strictNullChecks audit
   const supervisorClient = new SupervisorClient(null) as jest.Mocked<SupervisorClient>
   let supervisorService: SupervisorService
 

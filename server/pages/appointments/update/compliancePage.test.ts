@@ -69,6 +69,7 @@ describe('CompliancePage', () => {
 
     describe('items', () => {
       it('should return items for workQuality', async () => {
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         appointment = appointmentFactory.build({ attendanceData: { workQuality: null } })
 
         const result = page.viewData(appointment, form)
@@ -83,6 +84,7 @@ describe('CompliancePage', () => {
       })
 
       it('should return items for behaviour', async () => {
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         appointment = appointmentFactory.build({ attendanceData: { behaviour: null } })
 
         const result = page.viewData(appointment, form)
@@ -99,6 +101,7 @@ describe('CompliancePage', () => {
       describe('populated form data', () => {
         it('should populate with query values if query exists', () => {
           const query: ComplianceQuery = {
+            // strictNullChecks-todo -- From initial strictNullChecks audit
             workQuality: null,
             behaviour: 'GOOD',
           }
@@ -178,6 +181,7 @@ describe('CompliancePage', () => {
     const action = 'completed'
     describe('when workQuality is not present', () => {
       it('should return the correct error', () => {
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         page = new CompliancePage(action, formId, { workQuality: null })
         page.validate()
 
@@ -190,6 +194,7 @@ describe('CompliancePage', () => {
 
     describe('when behaviour is not present', () => {
       it('should return the correct error', () => {
+        // strictNullChecks-todo -- From initial strictNullChecks audit
         page = new CompliancePage(action, formId, { behaviour: null })
         page.validate()
 

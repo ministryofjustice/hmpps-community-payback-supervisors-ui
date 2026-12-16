@@ -59,6 +59,7 @@ export default class AttendanceOutcomeController {
         appointment,
         contactOutcomes: outcomes.contactOutcomes,
       })
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       const form = await this.appointmentFormService.getForm(page.formId, res.locals.user.username)
 
       page.validate()
@@ -72,6 +73,7 @@ export default class AttendanceOutcomeController {
       }
 
       const toSave = page.updateForm(form)
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       await this.appointmentFormService.saveForm(page.formId, res.locals.user.username, toSave)
 
       return res.redirect(page.nextPath(appointmentParams.projectCode, appointmentParams.appointmentId))

@@ -14,6 +14,7 @@ describe('convert to title case', () => {
     ['Leading spaces', '  RobeRT', '  Robert'],
     ['Trailing spaces', 'RobeRT  ', 'Robert  '],
     ['Hyphenated', 'Robert-John SmiTH-jONes-WILSON', 'Robert-John Smith-Jones-Wilson'],
+    // strictNullChecks-todo -- From initial strictNullChecks audit
   ])('%s convertToTitleCase(%s, %s)', (_: string, a: string, expected: string) => {
     expect(convertToTitleCase(a)).toEqual(expected)
   })
@@ -27,6 +28,7 @@ describe('initialise name', () => {
     ['Two words', 'Robert James', 'R. James'],
     ['Three words', 'Robert James Smith', 'R. Smith'],
     ['Double barrelled', 'Robert-John Smith-Jones-Wilson', 'R. Smith-Jones-Wilson'],
+    // strictNullChecks-todo -- From initial strictNullChecks audit
   ])('%s initialiseName(%s, %s)', (_: string, a: string, expected: string) => {
     expect(initialiseName(a)).toEqual(expected)
   })
@@ -80,6 +82,7 @@ describe('path with query', () => {
   it.each([{}, { form: undefined }])(
     'returns the path without a query separator when there is no queryString',
     params => {
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       const result = pathWithQuery('/path', params)
       expect(result).toEqual('/path')
     },
@@ -91,6 +94,7 @@ describe('path with query', () => {
   })
 
   it('returns a valid path even if the existing path has a ? in it and the query object has an empty value', () => {
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     const result = pathWithQuery('/path?foo=bar', { baz: undefined })
     expect(result).toEqual('/path?foo=bar')
   })

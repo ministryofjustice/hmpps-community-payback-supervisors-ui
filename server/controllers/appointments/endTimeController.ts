@@ -58,7 +58,9 @@ export default class EndTimeController {
 
       setCrnAuditSubject(res, appointment.offender.crn)
 
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       const page = new EndTimePage(action, formId, _req.body)
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       const formData = await this.appointmentFormService.getForm(formId, res.locals.user.username)
       page.validate(formData.startTime)
 
@@ -70,6 +72,7 @@ export default class EndTimeController {
         })
       }
 
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       await this.appointmentFormService.saveForm(formId, res.locals.user.username, page.updatedFormData(formData))
 
       return res.redirect(page.nextPath(projectCode, appointmentId))

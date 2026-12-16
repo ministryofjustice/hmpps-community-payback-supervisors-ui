@@ -14,6 +14,7 @@ jest.mock('crypto', () => {
 
 describe('AppointmentFormService', () => {
   const type = 'APPOINTMENT_UPDATE_SUPERVISOR'
+  // strictNullChecks-todo -- From initial strictNullChecks audit
   const formClient = new FormClient(null) as jest.Mocked<FormClient>
   let appointmentFormService: AppointmentFormService
 

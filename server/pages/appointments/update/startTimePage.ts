@@ -77,6 +77,7 @@ export default class StartTimePage extends BaseAppointmentUpdatePage<Body> {
       startTime: this.query.time,
     }
 
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     return updated
   }
 
@@ -86,6 +87,7 @@ export default class StartTimePage extends BaseAppointmentUpdatePage<Body> {
 
     return {
       ...commonViewData,
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       time: hasQueryBody ? this.query.time : DateTimeFormats.stripTime(formData?.startTime),
       question: 'Log start time',
       documentTitle: 'Log start time',

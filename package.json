@@ -15,7 +15,7 @@
     "start-test-wiremock": "docker compose -f docker-compose-test.yml up -d",
     "lint": "eslint . --cache --max-warnings 0",
     "lint-fix": "eslint . --cache --max-warnings 0 --fix",
-    "typecheck": "tsc && tsc -p integration_tests",
+    "typecheck": "tsc && tsc -p integration_tests && npm run strict-null-checks",
     "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
     "test:ci": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand",
     "security_audit": "npx audit-ci --config audit-ci.json",
@@ -29,7 +29,8 @@
     "test:e2e:local:ui": "script/generate-e2e-env.sh && npm run test:e2e:local -- --ui",
     "clean": "rm -rf dist test_results",
     "rebuild": "npm run clean && npm i && npm run build",
-    "setup": "npm ci"
+    "setup": "npm ci",
+    "strict-null-checks": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON script/strict-null-checks-markers.ts"
   },
   "engines": {
     "node": "^26",

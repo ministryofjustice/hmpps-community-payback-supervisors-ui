@@ -51,6 +51,7 @@ export default class NotesController {
 
       setCrnAuditSubject(res, appointment.offender.crn)
 
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       const formData = await this.appointmentFormService.getForm(formId, res.locals.user.username)
 
       const notesPage = new NotesPage({
@@ -69,6 +70,7 @@ export default class NotesController {
         })
       }
 
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       await this.appointmentFormService.saveForm(formId, res.locals.user.username, notesPage.updateForm(formData))
 
       return res.redirect(notesPage.nextPath(projectCode, appointmentId))

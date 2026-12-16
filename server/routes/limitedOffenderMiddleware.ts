@@ -26,6 +26,7 @@ export default function limitedOffenderMiddleware({
 
     if (appointmentId && !crn) {
       const appointmentParams = req.params as unknown as AppointmentParams
+      // strictNullChecks-todo -- From initial strictNullChecks audit
       const appointment = await appointmentService.getAppointment({
         ...appointmentParams,
         username: res.locals.user.username,

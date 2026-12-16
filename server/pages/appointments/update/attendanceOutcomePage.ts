@@ -119,6 +119,7 @@ export default class AttendanceOutcomePage extends BaseAppointmentUpdatePage<Bod
   }
 
   protected pathWithFormId(path: string): string {
+    // strictNullChecks-todo -- From initial strictNullChecks audit
     return pathWithQuery(path, { form: this.formId })
   }
 }
