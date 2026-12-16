@@ -72,7 +72,10 @@ export default class ReviewPage extends Page {
     cy.get('[data-testid="error-summary"]').should('contain', errorMessage)
   }
 
-  shouldShowWarning(warningMessage: string) {
-    cy.get('[data-testid="warning-alert"]').should('contain', warningMessage)
+  shouldShowWarnings(warningMessages: Array<string>) {
+    cy.get('[data-testid="warning-alert"]').should('have.length', warningMessages.length)
+    warningMessages.forEach((warningMessage, index) => {
+      cy.get('[data-testid="warning-alert"]').eq(index).should('contain', warningMessage)
+    })
   }
 }

@@ -245,9 +245,7 @@ context('Review', () => {
       reviewPage.clickConfirm()
 
       // Then I remain on the review page with the warnings showing
-      const page = Page.verifyOnPage(ReviewPage)
-      page.shouldShowWarning('First warning')
-      page.shouldShowWarning('Second warning')
+      Page.verifyOnPage(ReviewPage).shouldShowWarnings(['First warning', 'Second warning'])
     })
 
     // Scenario: Confirming warnings from the API
@@ -270,7 +268,9 @@ context('Review', () => {
       reviewPage.clickConfirm()
 
       // Then I remain on the review page with the warning showing
-      Page.verifyOnPage(ReviewPage).shouldShowWarning('You have entered more hours than are remaining')
+      Page.verifyOnPage(ReviewPage).shouldShowWarnings([
+        'You have entered more hours than this person has left. Check this is correct before continuing.',
+      ])
 
       // When I confirm and continue
       cy.task('stubUpdateAppointmentOutcome', { appointment, confirmWarnings: true })

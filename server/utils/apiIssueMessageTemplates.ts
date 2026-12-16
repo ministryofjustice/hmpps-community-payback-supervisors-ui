@@ -1,7 +1,15 @@
+import config from '../config'
+
 // Messages for validation issue codes returned by the API. A {placeholder} is replaced with the value of the same key
 // in the issue's data, formatted by apiIssueMessages.ts
 export const apiIssueMessageTemplates: Record<string, string> = {
-  CREDITED_TIME_EXCEEDS_REMAINING_REQUIREMENT_TIME: 'You have entered more hours than are remaining',
+  // A getter so the flag is read when the message is built. Without the flag this is shown as an error the user can't
+  // continue past
+  get CREDITED_TIME_EXCEEDS_REMAINING_REQUIREMENT_TIME() {
+    return config.featureFlags.creditExcessHoursEnabled
+      ? 'You have entered more hours than this person has left. Check this is correct before continuing.'
+      : 'You have entered more hours than this person has left'
+  },
   CREDITED_ETE_TIME_EXCEEDS_REMAINING_ETE_TIME:
     'Credited time of {timeToCredit} exceeds the remaining allowed ETE time of {remainingEteTime}',
   UNKNOWN_PROJECT_CODE: "Project not found for ID '{code}'",

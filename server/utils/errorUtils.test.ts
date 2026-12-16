@@ -15,6 +15,7 @@ import {
 import type { Request, Response } from 'express'
 import { ApiResponseIssue, ErrorResponse } from '../@types/shared'
 import errorResponseFactory from '../testutils/factories/errorResponseFactory'
+import config from '../config'
 
 describe('errorUtils', () => {
   describe('generateErrorSummary', () => {
@@ -114,12 +115,12 @@ describe('errorUtils', () => {
       const issues: Array<ApiResponseIssue> = [
         // strictNullChecks-todo -- From initial strictNullChecks audit
         { field: '', code: 'NOTES_TOO_LONG', data: undefined },
-        { field: '', code: 'CREDITED_TIME_EXCEEDS_REMAINING_REQUIREMENT_TIME', data: { timeToCredit: 'PT2H' } },
+        { field: '', code: 'END_TIME_NOT_AFTER_START_TIME', data: { startTime: '10:00:00', endTime: '09:30:00' } },
       ]
 
       expect(getApiIssueMessages(issues)).toEqual([
         'Notes must be fewer than 4000 characters',
-        'You have entered more hours than are remaining',
+        'End time 09:30 must be after start time 10:00',
       ])
     })
 
@@ -199,6 +200,16 @@ describe('errorUtils', () => {
         data: { timeToCredit: 'PT8H', remainingRequirementTime: 'PT2H' },
       }
       const options = { warningCodesAsErrors: ['CREDITED_TIME_EXCEEDS_REMAINING_REQUIREMENT_TIME'] }
+      const originalCreditExcessHoursEnabled = config.featureFlags.creditExcessHoursEnabled
+
+      // Warnings are only shown as errors when crediting excess hours is disabled
+      beforeEach(() => {
+        config.featureFlags.creditExcessHoursEnabled = false
+      })
+
+      afterEach(() => {
+        config.featureFlags.creditExcessHoursEnabled = originalCreditExcessHoursEnabled
+      })
 
       it('flashes a matching warning as an error', () => {
         const error = badRequest({ warnings: [excessHoursWarning, issue('Another warning')] })
@@ -206,7 +217,7 @@ describe('errorUtils', () => {
         catchApiValidationErrorOrPropagate(request, response, error, referer, options)
 
         expect(request.flash).toHaveBeenCalledTimes(1)
-        expect(request.flash).toHaveBeenCalledWith('error', ['You have entered more hours than are remaining'])
+        expect(request.flash).toHaveBeenCalledWith('error', ['You have entered more hours than this person has left'])
         expect(response.redirect).toHaveBeenCalledWith(referer)
       })
 
@@ -217,7 +228,7 @@ describe('errorUtils', () => {
 
         expect(request.flash).toHaveBeenCalledWith('error', [
           'An error',
-          'You have entered more hours than are remaining',
+          'You have entered more hours than this person has left',
         ])
       })
 
@@ -242,12 +253,12 @@ describe('errorUtils', () => {
 
     it('flashes messages built from the issue codes when the issues have no message', () => {
       const error = badRequest({
-        warnings: [{ field: '', code: 'CREDITED_TIME_EXCEEDS_REMAINING_REQUIREMENT_TIME', data: {} }],
+        warnings: [{ field: '', code: 'NOTES_TOO_LONG', data: {} }],
       })
 
       catchApiValidationErrorOrPropagate(request, response, error, referer)
 
-      expect(request.flash).toHaveBeenCalledWith('warning', ['You have entered more hours than are remaining'])
+      expect(request.flash).toHaveBeenCalledWith('warning', ['Notes must be fewer than 4000 characters'])
       expect(response.redirect).toHaveBeenCalledWith(referer)
     })
 

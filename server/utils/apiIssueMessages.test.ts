@@ -1,8 +1,16 @@
 import apiIssueMessage from './apiIssueMessages'
 import { apiIssueMessageTemplates } from './apiIssueMessageTemplates'
+import config from '../config'
 
 describe('apiIssueMessage', () => {
+  const originalCreditExcessHoursEnabled = config.featureFlags.creditExcessHoursEnabled
+
+  beforeEach(() => {
+    config.featureFlags.creditExcessHoursEnabled = true
+  })
+
   afterEach(() => {
+    config.featureFlags.creditExcessHoursEnabled = originalCreditExcessHoursEnabled
     jest.restoreAllMocks()
   })
 
@@ -13,7 +21,11 @@ describe('apiIssueMessage', () => {
   })
 
   const codeCases: Array<[string, Record<string, unknown>, string]> = [
-    ['CREDITED_TIME_EXCEEDS_REMAINING_REQUIREMENT_TIME', {}, 'You have entered more hours than are remaining'],
+    [
+      'CREDITED_TIME_EXCEEDS_REMAINING_REQUIREMENT_TIME',
+      {},
+      'You have entered more hours than this person has left. Check this is correct before continuing.',
+    ],
     [
       'CREDITED_ETE_TIME_EXCEEDS_REMAINING_ETE_TIME',
       { timeToCredit: 'PT3H30M', remainingEteTime: 'PT1H' },
@@ -89,6 +101,14 @@ describe('apiIssueMessage', () => {
 
   it.each(codeCases)('fills every placeholder in the message for %s', (code, data) => {
     expect(apiIssueMessage({ field: '', code, data })).not.toMatch(/undefined|\{\w+\}/)
+  })
+
+  it('does not ask the user to check the excess hours when crediting excess hours is disabled', () => {
+    config.featureFlags.creditExcessHoursEnabled = false
+
+    expect(apiIssueMessage({ field: '', code: 'CREDITED_TIME_EXCEEDS_REMAINING_REQUIREMENT_TIME', data: {} })).toEqual(
+      'You have entered more hours than this person has left',
+    )
   })
 
   it('uses a template for a code even when the API provides a message', () => {
