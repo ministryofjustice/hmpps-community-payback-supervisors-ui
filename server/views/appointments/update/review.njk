@@ -9,10 +9,6 @@
 {% set pageTitle = 'Check your answers' %}
 {% set formButtonText = "Confirm" %}
 
-{% if warningMessages | length %}
-  {% set formButtonText = "Confirm and continue" %}
-{% endif %}
-
 {% block formContent %}
 
 {% if errorList | length %}
