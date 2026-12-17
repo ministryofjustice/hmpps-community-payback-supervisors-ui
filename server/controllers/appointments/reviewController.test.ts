@@ -97,7 +97,9 @@ describe('ReviewController', () => {
 
         await controller.submit('completed')(request, response(), next)
 
-        expect(request.flash).toHaveBeenCalledWith('warning', ['You have entered more hours than are remaining'])
+        expect(request.flash).toHaveBeenCalledWith('warning', [
+          'You have entered more hours than this person has left. Check this is correct before continuing.',
+        ])
       })
     })
 
@@ -120,7 +122,7 @@ describe('ReviewController', () => {
 
         await controller.submit('completed')(request, response(), next)
 
-        expect(request.flash).toHaveBeenCalledWith('error', ['You have entered more hours than are remaining'])
+        expect(request.flash).toHaveBeenCalledWith('error', ['You have entered more hours than this person has left'])
       })
     })
   })
