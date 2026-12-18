@@ -127,6 +127,25 @@ npm run test:e2e:local:ui
 npm run test:e2e:local
 ```
 
+## Outage banner
+
+A banner can be shown under the header on every page to warn users about planned maintenance. It is controlled with environment variables:
+
+| Variable | Value |
+|---|---|
+| `OUTAGE_BANNER_START` | Start of the outage as a local ISO datetime, e.g. `2027-01-09T18:00` |
+| `OUTAGE_BANNER_END` | End of the outage as a local ISO datetime, e.g. `2027-01-09T21:00` |
+
+Both must be set for the banner to show. It stays up until the variables are cleared.
+
+Set these in `helm_deploy/values-<env>.yaml` and deploy, or in an emergency:
+
+```bash
+kubectl -n <namespace> set env deployment/hmpps-community-payback-supervisors-ui OUTAGE_BANNER_START=2027-01-09T18:00 OUTAGE_BANNER_END=2027-01-09T21:00
+```
+
+This restarts the pods. Set `OUTAGE_BANNER_START= OUTAGE_BANNER_END=` to remove the banner.
+
 ## Managing dependencies
 
 This app uses [hmpps-npm-script-allowlist](https://github.com/ministryofjustice/hmpps-typescript-lib/tree/main/packages/npm-script-allowlist) to restrict pre/post install scripts to help mitigate supply-chain attacks using this vector. Any `npm ci` that you would normally execute or put in scripts, should be replaced by `npm run setup` which ensures the allowlist checks are run.

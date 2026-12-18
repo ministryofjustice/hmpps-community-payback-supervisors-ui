@@ -2,6 +2,7 @@
 
 {% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
 {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+{% from "../components/outageBanner/macro.njk" import outageBanner %}
 
 {% block head %}
   <link href="{{ '/assets/css/index.css' | assetMap }}" rel="stylesheet"/>
@@ -25,6 +26,14 @@
 
 {% block header %}
   {{ feComponents.header | safe }}
+  {% if outageBannerText %}
+    {{ outageBanner({
+      text: outageBannerText,
+      attributes: {
+        "data-qa": "outage-banner"
+      }
+    }) }}
+  {% endif %}
   {{ govukServiceNavigation({
     navigation: [
       {
