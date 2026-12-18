@@ -9,6 +9,7 @@ import BaseAppointmentUpdatePage, { AppointmentUpdatePageViewData } from './base
 interface ViewData extends AppointmentUpdatePageViewData {
   time?: string
   question: string
+  hintHtml: string
   documentTitle: string
 }
 
@@ -90,6 +91,7 @@ export default class StartTimePage extends BaseAppointmentUpdatePage<Body> {
       // strictNullChecks-todo -- From initial strictNullChecks audit
       time: hasQueryBody ? this.query.time : DateTimeFormats.stripTime(formData?.startTime),
       question: 'Log start time',
+      hintHtml: 'Record the actual arrival time. Use the format 09:00 or 17:30.',
       documentTitle: 'Log start time',
     }
   }

@@ -47,6 +47,8 @@ describe('EndTimePage', () => {
         updatePath: `${paths.appointments.completed.endTime({ appointmentId, projectCode })}?form=${formId}`,
         time: form.endTime,
         question: 'Log end time',
+        hintHtml:
+          'Record the actual end time. It cannot be the same as the arrival time. <br/> Use the format 09:00 or 17:30.',
         documentTitle: 'Log end time',
       })
     })
