@@ -8,6 +8,7 @@ import BaseAppointmentUpdatePage, { AppointmentUpdatePageViewData } from './base
 interface ViewData extends AppointmentUpdatePageViewData {
   time: string
   question: string
+  hintHtml: string
   documentTitle: string
 }
 
@@ -74,6 +75,8 @@ export default class EndTimePage extends BaseAppointmentUpdatePage<Body> {
       ...commonViewData,
       // strictNullChecks-todo -- From initial strictNullChecks audit
       time: hasFormBody ? this.query.time : DateTimeFormats.stripTime(formData.endTime),
+      hintHtml:
+        'Record the actual end time. It cannot be the same as the arrival time. <br/> Use the format 09:00 or 17:30.',
       question: 'Log end time',
       documentTitle: 'Log end time',
     }

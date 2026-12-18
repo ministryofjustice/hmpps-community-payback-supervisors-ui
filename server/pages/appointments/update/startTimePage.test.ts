@@ -48,6 +48,7 @@ describe('StartTimePage', () => {
         time: form.startTime,
         question: 'Log start time',
         documentTitle: 'Log start time',
+        hintHtml: 'Record the actual arrival time. Use the format 09:00 or 17:30.',
       })
     })
 
