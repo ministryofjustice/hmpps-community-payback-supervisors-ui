@@ -1,0 +1,14 @@
+{#
+  MOJ Outage banner component
+  Taken from design-patterns.service.justice.gov.uk/components/outage-banner
+  (experimental, not yet in @ministryofjustice/frontend)
+#}
+{% from "govuk/macros/attributes.njk" import govukAttributes %}
+
+{% macro outageBanner(params) %}
+  <div class="moj-outage-banner" {{- govukAttributes(params.attributes) }}>
+    <div class="govuk-width-container moj-outage-banner__inner">
+      {{- params.html | safe if params.html else params.text -}}
+    </div>
+  </div>
+{% endmacro %}
