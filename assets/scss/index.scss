@@ -11,6 +11,7 @@ $govuk-page-width: $moj-page-width;
 
 @import './components/card';
 @import './components/guidance-panel';
+@import './components/outage-banner';
 @import './components/search-and-filter';
 @import './overrides/local';
 @import './utilities';

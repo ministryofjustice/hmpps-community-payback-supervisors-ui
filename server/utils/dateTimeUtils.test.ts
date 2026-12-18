@@ -22,6 +22,18 @@ describe('DateTimeFormats', () => {
     })
   })
 
+  describe('dateObjToUITime', () => {
+    it.each([
+      ['2022-11-11T18:00', '6pm'],
+      ['2022-11-11T09:30', '9:30am'],
+      ['2022-11-11T12:00', 'midday'],
+      ['2022-11-11T00:00', 'midnight'],
+      ['2022-11-11T00:05', '12:05am'],
+    ])('formats %s as %s', (isoDateTime, expected) => {
+      expect(DateTimeFormats.dateObjToUITime(new Date(isoDateTime))).toEqual(expected)
+    })
+  })
+
   describe('dateObjToUiDate', () => {
     it('converts a date to a short format date', () => {
       const date = new Date('2022-11-11T00:00:00.000Z')

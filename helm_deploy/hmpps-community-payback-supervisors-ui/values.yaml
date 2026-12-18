@@ -36,6 +36,9 @@ generic-service:
     DISPLAY_HOURS_DETAILS_ENABLED: 'true'
     UPDATE_APPOINTMENTS_ENABLED: 'true'
     CREDIT_EXCESS_HOURS_ENABLED: 'true'
+    # Planned maintenance banner: local ISO datetimes, e.g. '2027-01-09T18:00'. Leave empty to hide.
+    OUTAGE_BANNER_START: ''
+    OUTAGE_BANNER_END: ''
 
   # Pre-existing kubernetes secrets to load as environment variables in the deployment.
   # namespace_secrets:
