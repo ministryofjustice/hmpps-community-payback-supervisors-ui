@@ -19,4 +19,3 @@ generic-service:
     AUDIT_ENABLED: 'true'
     DISPLAY_HOURS_DETAILS_ENABLED: 'true'
     UPDATE_APPOINTMENTS_ENABLED: 'true'
-    CREDIT_EXCESS_HOURS_ENABLED: 'false'
