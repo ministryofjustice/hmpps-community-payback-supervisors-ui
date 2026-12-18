@@ -32,6 +32,19 @@ export default class DateTimeFormats {
   }
 
   /**
+   * Formats the time of a Date object in GOV.UK style.
+   * @returns A string in the format: '6pm', '9:30am', 'midday' or 'midnight'
+   */
+  static dateObjToUITime(date: Date) {
+    if (date.getMinutes() === 0) {
+      if (date.getHours() === 0) return 'midnight'
+      if (date.getHours() === 12) return 'midday'
+      return format(date, 'haaa')
+    }
+    return format(date, 'h:mmaaa')
+  }
+
+  /**
    * Converts an ISO8601 datetime string into a Javascript Date object.
    * @param date An ISO8601 datetime string
    * @returns A Date object
