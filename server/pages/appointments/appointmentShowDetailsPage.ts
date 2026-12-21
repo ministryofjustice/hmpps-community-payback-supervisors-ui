@@ -19,6 +19,7 @@ interface ViewData {
   canBeUpdated: boolean
   unpaidWorkHoursItems: UnpaidWorkItem[]
   otherRequirementsText?: string
+  lastUpdatedBy?: string
 }
 
 export default class AppointmentShowDetailsPage {
@@ -39,6 +40,7 @@ export default class AppointmentShowDetailsPage {
       canBeUpdated: this.appointmentIsInThePast(appointment),
       unpaidWorkHoursItems,
       otherRequirementsText,
+      lastUpdatedBy: appointment.lastUpdatedBy,
     }
   }
 
