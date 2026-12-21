@@ -37,66 +37,75 @@
       {% endfor %}
     {% endif %}
 
-  {% if unpaidWorkHoursItems %}
-    {{ hoursCards(unpaidWorkHoursItems) }}
+    {% if unpaidWorkHoursItems %}
+      {{ hoursCards(unpaidWorkHoursItems) }}
 
-    {% if otherRequirementsText %}
-      {{ govukInsetText({ text: otherRequirementsText, classes: "govuk-!-margin-0 guidance-panel" }) }}
+      {% if otherRequirementsText %}
+        {{ govukInsetText({ text: otherRequirementsText, classes: "govuk-!-margin-0 guidance-panel" }) }}
+      {% endif %}
     {% endif %}
-  {% endif %}
 
-  <h2>Appointment details</h2>
+    <div class="appointment-details">
 
-    {{
-      govukSummaryList({
-        card: {
-          title: {
-            text: "Session details",
-            headingLevel: 3
-          }
-        },
-        rows: [
-          {
-            key: {
-              text: "Session status"
-            },
-            value: {
-              html: statusTagHtml
-            }
-          },
-          {
-            key: {
-              text: "Start time"
-            },
-            value: {
-              text: startTime
-            }
-          },
-          {
-            key: {
-              text: "End time"
-            },
-            value: {
-              text: endTime
-            }
-          }
-        ]
-      })
-    }}
+      <h2>Appointment details</h2>
 
-    {% if pickupDetails | length %}
+      {% if lastUpdatedBy %}
+        <p class="metadata metadata__updated govuk-body">
+          Last updated by {{ lastUpdatedBy }}
+        </p>
+      {% endif %}
+
       {{
         govukSummaryList({
           card: {
             title: {
-              text: "Pick-up details",
+              text: "Session details",
               headingLevel: 3
             }
           },
-          rows: pickupDetails
+          rows: [
+            {
+              key: {
+                text: "Session status"
+              },
+              value: {
+                html: statusTagHtml
+              }
+            },
+            {
+              key: {
+                text: "Start time"
+              },
+              value: {
+                text: startTime
+              }
+            },
+            {
+              key: {
+                text: "End time"
+              },
+              value: {
+                text: endTime
+              }
+            }
+          ]
         })
       }}
-    {% endif %}
+
+      {% if pickupDetails | length %}
+        {{
+          govukSummaryList({
+            card: {
+              title: {
+                text: "Pick-up details",
+                headingLevel: 3
+              }
+            },
+            rows: pickupDetails
+          })
+        }}
+      {% endif %}
+    </div>
   </div>
 </div>
 

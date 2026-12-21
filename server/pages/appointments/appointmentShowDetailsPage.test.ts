@@ -82,6 +82,7 @@ describe('AppointmentShowDetailsPage', () => {
           canBeUpdated: true,
           unpaidWorkHoursItems,
           otherRequirementsText,
+          lastUpdatedBy: appointment.lastUpdatedBy,
         })
       })
     })
@@ -164,6 +165,7 @@ describe('AppointmentShowDetailsPage', () => {
           canBeUpdated: true,
           unpaidWorkHoursItems,
           otherRequirementsText,
+          lastUpdatedBy: appointment.lastUpdatedBy,
         })
       })
     })
@@ -466,6 +468,7 @@ describe('AppointmentShowDetailsPage', () => {
           statusTagHtml,
           canBeUpdated: true,
           unpaidWorkHoursItems: null,
+          lastUpdatedBy: appointment.lastUpdatedBy,
         })
       })
     })

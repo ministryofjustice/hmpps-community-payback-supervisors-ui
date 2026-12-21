@@ -1,0 +1,5 @@
+.appointment-details {
+  &:has(.metadata__updated) h2 {
+    margin-bottom: 5px;
+  }
+}
