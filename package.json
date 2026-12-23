@@ -94,7 +94,7 @@
     "@types/passport-oauth2": "^1.8.0",
     "@types/superagent": "^8.1.11",
     "@types/supertest": "^7.2.1",
-    "audit-ci": "^7.1.1",
+    "audit-ci": "^8.0.1",
     "babel-jest": "^30.5.2",
     "chokidar": "^6.0.1",
     "concurrently": "^10.1.0",
