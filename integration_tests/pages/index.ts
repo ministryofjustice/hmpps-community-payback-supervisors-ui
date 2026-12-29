@@ -62,6 +62,11 @@ export default class IndexPage extends Page {
     this.getSessionItem(i).should('contain.text', 'people')
   }
 
+  shouldShowProductGuidance(): void {
+    cy.get('h2').contains('Get help using this service')
+    cy.get('a').contains('managing community payback digital guidance')
+  }
+
   private getSessionItem(i: number) {
     return cy.get('[data-cy=session-details] > li').eq(i)
   }

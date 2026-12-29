@@ -4,9 +4,11 @@
 //    I want to view a project session
 //
 //  Scenario: viewing the home page
-//      Given I am logged in
-//      And I am on the home page
-//      I should see the search form
+//    Given I am logged in
+//    And I am on the home page
+//    Then I should see the search form
+//    And I should see the product guidance
+//
 //  Scenario: searching for sessions
 //      Given I am logged in
 //      And I am on the home page
@@ -69,11 +71,14 @@ context('Home', () => {
     // Given I am logged in
     cy.signIn()
 
-    // and I am on the home page
+    // And I am on the home page
     const page = Page.verifyOnPage(IndexPage)
 
-    //  Then I see the search form
+    // Then I should see the search form
     page.shouldShowSearchForm()
+
+    // And I should see the product guidance
+    page.shouldShowProductGuidance()
   })
 
   //  Scenario: searching for sessions
