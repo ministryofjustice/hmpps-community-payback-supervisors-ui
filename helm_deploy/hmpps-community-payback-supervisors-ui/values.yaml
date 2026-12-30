@@ -39,6 +39,7 @@ generic-service:
     # Planned maintenance banner: local ISO datetimes, e.g. '2027-01-09T18:00'. Leave empty to hide.
     OUTAGE_BANNER_START: ''
     OUTAGE_BANNER_END: ''
+    PRODUCT_GUIDANCE_URL: 'https://justiceuk.sharepoint.com/sites/community-payback-digital-guidance?e=1%3Af80fb7432e594b5291ff284644a80366'
 
   # Pre-existing kubernetes secrets to load as environment variables in the deployment.
   # namespace_secrets:
