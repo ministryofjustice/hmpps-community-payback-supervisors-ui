@@ -23,9 +23,13 @@
     <span class="govuk-caption-l">
       {{ offender.crn }}
     </span>
-    <h1 class="govuk-heading-xl">
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">
       {{ offender.name }}
     </h1>
+
+    <p class="govuk-!-margin-bottom-8">
+      {{ statusTagHtml | safe }}
+    </p>
 
     {% if canBeUpdated %}
       {% for action in actions %}
@@ -64,14 +68,6 @@
             }
           },
           rows: [
-            {
-              key: {
-                text: "Session status"
-              },
-              value: {
-                html: statusTagHtml
-              }
-            },
             {
               key: {
                 text: "Start time"

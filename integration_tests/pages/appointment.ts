@@ -51,7 +51,7 @@ export default class AppointmentPage extends Page {
   }
 
   shouldShowStatus(status: string) {
-    this.sessionDetails.getValueWithLabel('Session status').should('contain.text', status)
+    cy.get('h1 + p strong').should('contain.text', status)
   }
 
   shouldShowAppointmentDetails(): void {
