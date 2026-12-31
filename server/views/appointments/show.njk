@@ -31,7 +31,7 @@
       {{ statusTagHtml | safe }}
     </p>
 
-    {% if canBeUpdated %}
+    {% if canBeUpdated and not canBeChanged %}
       {% for action in actions %}
         {{ govukButton({
           text: action.text,
@@ -59,34 +59,101 @@
         </p>
       {% endif %}
 
-      {{
-        govukSummaryList({
-          card: {
-            title: {
-              text: "Session details",
-              headingLevel: 3
-            }
-          },
-          rows: [
-            {
-              key: {
-                text: "Start time"
+      {% if canBeChanged %}
+
+        {{
+          govukSummaryList({
+            card: {
+              title: {
+                text: "Session details",
+                headingLevel: 3
               },
-              value: {
-                text: startTime
+              actions: {
+                items: [
+                  {
+                    text: "Change",
+                    href: "#"
+                  }
+                ]
               }
             },
-            {
-              key: {
-                text: "End time"
+            rows: [
+              {
+                key: {
+                  text: "Outcome"
+                },
+                value: {
+                  text: outcome
+                }
               },
-              value: {
-                text: endTime
+              {
+                key: {
+                  text: "Start time"
+                },
+                value: {
+                  text: startTime
+                }
+              },
+              {
+                key: {
+                  text: "End time"
+                },
+                value: {
+                  text: endTime
+                }
+              },
+              {
+                key: {
+                  text: "Compliance"
+                },
+                value: {
+                  html: compliance
+                }
+              },
+              {
+                key: {
+                  text: "Notes"
+                },
+                value: {
+                  text: notes
+                }
               }
-            }
-          ]
-        })
-      }}
+            ]
+          })
+        }}
+
+      {% else %}
+
+        {{
+          govukSummaryList({
+            card: {
+              title: {
+                text: "Session details",
+                headingLevel: 3
+              }
+            },
+            rows: [
+              {
+                key: {
+                  text: "Start time"
+                },
+                value: {
+                  text: startTime
+                }
+              },
+              {
+                key: {
+                  text: "End time"
+                },
+                value: {
+                  text: endTime
+                }
+              }
+            ]
+          })
+        }}
+
+      {% endif %}
 
       {% if pickupDetails | length %}
         {{

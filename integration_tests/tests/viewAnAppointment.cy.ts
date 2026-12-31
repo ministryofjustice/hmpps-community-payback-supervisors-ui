@@ -25,9 +25,9 @@
 //  Scenario: Appointment already with an outcome
 //    Given I am on the appointment page
 //    And the appointment has an outcome code
-//    And I see appointment update actions
-//    When I click 'Arrived'
-//    Then I should see the outcome already selected
+//    Then I should see notes
+//    And I should see notes
+//    And I should see a 'Change' link in the table
 //
 //  Scenario: limited access offender
 //    Given the offender is limited
@@ -229,15 +229,12 @@ context('viewAnAppointment', () => {
 
       const appointmentPage = AppointmentPage.visit(appointment)
 
-      // And I see appointment update actions
-      appointmentPage.shouldHaveActions()
-
-      // When I click 'Arrived'
-      appointmentPage.arrivedButton().click()
-
-      // Then I should see the outcome already selected
-      const outcomePage = Page.verifyOnPage(AttendanceOutcomePage, appointment)
-      outcomePage.checkOptionSelected(attendedOutcome.code)
+      // Then I should see notes
+      appointmentPage.shouldShowNotes()
+      // And I should see compliance
+      appointmentPage.shouldShowCompliance()
+      // And I should see a 'Change' link in the table
+      appointmentPage.shouldShowChangeLinkInSessionDetailsSummaryList()
     })
   })
 

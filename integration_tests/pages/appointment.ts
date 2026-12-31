@@ -59,6 +59,19 @@ export default class AppointmentPage extends Page {
     this.sessionDetails.getValueWithLabel('End time').should('contain.text', this.appointment.endTime)
   }
 
+  shouldShowNotes(): void {
+    this.sessionDetails.getValueWithLabel('Notes').should('contain.text', this.appointment.notes)
+  }
+
+  shouldShowCompliance(): void {
+    this.sessionDetails.getValueWithLabel('Compliance').should('contain.text', 'Work quality: Good')
+    this.sessionDetails.getValueWithLabel('Compliance').should('contain.text', 'Behaviour: Not applicable')
+  }
+
+  shouldShowChangeLinkInSessionDetailsSummaryList(): void {
+    cy.get('.govuk-summary-card a.govuk-link').should('contain.text', 'Change')
+  }
+
   shouldShowPickUpDetails(): void {
     this.pickUpDetails
       .getValueWithLabel('Location')

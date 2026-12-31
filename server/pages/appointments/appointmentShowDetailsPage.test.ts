@@ -83,6 +83,7 @@ describe('AppointmentShowDetailsPage', () => {
           unpaidWorkHoursItems,
           otherRequirementsText,
           lastUpdatedBy: appointment.lastUpdatedBy,
+          canBeChanged: false,
         })
       })
     })
@@ -166,6 +167,7 @@ describe('AppointmentShowDetailsPage', () => {
           unpaidWorkHoursItems,
           otherRequirementsText,
           lastUpdatedBy: appointment.lastUpdatedBy,
+          canBeChanged: false,
         })
       })
     })
@@ -315,8 +317,7 @@ describe('AppointmentShowDetailsPage', () => {
           },
         ]
         const page = new AppointmentShowDetailsPage()
-        // strictNullChecks-todo -- From initial strictNullChecks audit
-        const result = page.viewData(appointment, null, unpaidWorkHoursItems)
+        const result = page.viewData(appointment, contactOutcomeFactory.build(), unpaidWorkHoursItems)
 
         expect(result.canBeUpdated).toBe(true)
       })
@@ -350,8 +351,7 @@ describe('AppointmentShowDetailsPage', () => {
           },
         ]
         const page = new AppointmentShowDetailsPage()
-        // strictNullChecks-todo -- From initial strictNullChecks audit
-        const result = page.viewData(appointment, null, unpaidWorkHoursItems)
+        const result = page.viewData(appointment, contactOutcomeFactory.build(), unpaidWorkHoursItems)
 
         expect(result.canBeUpdated).toBe(true)
       })
@@ -425,6 +425,70 @@ describe('AppointmentShowDetailsPage', () => {
       })
     })
 
+    describe('canBeChanged', () => {
+      it('returns false when the appointment is not in the past', () => {
+        const now = new Date()
+        const tenMinutesFromNow = new Date(now)
+        tenMinutesFromNow.setMinutes(now.getMinutes() + 10)
+
+        const startTime = `${tenMinutesFromNow.getHours().toString().padStart(2, '0')}:${tenMinutesFromNow.getMinutes().toString().padStart(2, '0')}`
+
+        const appointment = appointmentFactory.build({ date: new Date().toISOString(), startTime })
+
+        const page = new AppointmentShowDetailsPage()
+        // strictNullChecks-todo -- From initial strictNullChecks audit
+        const result = page.viewData(appointment, null, [])
+        expect(result.canBeChanged).toBe(false)
+      })
+
+      it('returns false when the appointment is in the past but there is no contact outcome code', () => {
+        const now = new Date()
+        const tenMinutesAgo = new Date(now)
+        tenMinutesAgo.setMinutes(now.getMinutes() - 10)
+
+        const startTime = `${tenMinutesAgo.getHours().toString().padStart(2, '0')}:${tenMinutesAgo.getMinutes().toString().padStart(2, '0')}`
+
+        const appointment = appointmentFactory.build({
+          date: new Date().toISOString(),
+          startTime,
+          contactOutcomeCode: null,
+        })
+
+        const page = new AppointmentShowDetailsPage()
+        // strictNullChecks-todo -- From initial strictNullChecks audit
+        const result = page.viewData(appointment, null, [])
+        expect(result.canBeChanged).toBe(false)
+      })
+
+      it('returns appropriate data when true', () => {
+        const now = new Date()
+        const tenMinutesAgo = new Date(now)
+        tenMinutesAgo.setMinutes(now.getMinutes() - 10)
+
+        const startTime = `${tenMinutesAgo.getHours().toString().padStart(2, '0')}:${tenMinutesAgo.getMinutes().toString().padStart(2, '0')}`
+
+        const outcome = contactOutcomeFactory.build()
+
+        const appointment = appointmentFactory.build({
+          date: new Date().toISOString(),
+          startTime,
+          contactOutcomeCode: outcome.code,
+        })
+
+        const page = new AppointmentShowDetailsPage()
+        const result = page.viewData(appointment, outcome, [])
+        expect(result.canBeChanged).toBe(true)
+
+        expect(result).toEqual(
+          expect.objectContaining({
+            notes: appointment.notes,
+            outcome: outcome.name,
+            compliance: 'Work quality: Good <br> Behaviour: Not applicable',
+          }),
+        )
+      })
+    })
+
     describe('When feature flag is false', () => {
       const offenderMock: jest.Mock = Offender as unknown as jest.Mock<Offender>
       it('does not include the unpaidWorkHoursItems', () => {
@@ -469,6 +533,7 @@ describe('AppointmentShowDetailsPage', () => {
           canBeUpdated: true,
           unpaidWorkHoursItems: null,
           lastUpdatedBy: appointment.lastUpdatedBy,
+          canBeChanged: false,
         })
       })
     })

@@ -7,6 +7,7 @@ import AppointmentUtils from '../../utils/appointmentUtils'
 import DateTimeFormats from '../../utils/dateTimeUtils'
 import GovUKComponentUtils from '../../utils/govUkComponentUtils'
 import LocationUtils from '../../utils/locationUtils'
+import { properCase } from '../../utils/utils'
 
 interface ViewData {
   offender: Offender
@@ -17,9 +18,13 @@ interface ViewData {
   statusTagHtml: string
   pickupDetails: Array<GovUkSummaryListItem>
   canBeUpdated: boolean
+  canBeChanged: boolean
   unpaidWorkHoursItems: UnpaidWorkItem[]
   otherRequirementsText?: string
   lastUpdatedBy?: string
+  notes?: string
+  compliance?: string
+  outcome?: string
 }
 
 export default class AppointmentShowDetailsPage {
@@ -29,7 +34,12 @@ export default class AppointmentShowDetailsPage {
     unpaidWorkHoursItems: UnpaidWorkItem[],
     otherRequirementsText?: string,
   ): ViewData {
-    return {
+    // Not_applicable -> Not applicable
+    const fmtLabel = (str: string) => properCase(str).replace(/_/, ' ')
+
+    const canBeChanged = this.appointmentIsInThePast(appointment) && !!appointment.contactOutcomeCode
+
+    let data = {
       offender: new Offender(appointment.offender),
       startTime: DateTimeFormats.stripTime(appointment.startTime),
       endTime: DateTimeFormats.stripTime(appointment.endTime),
@@ -38,10 +48,22 @@ export default class AppointmentShowDetailsPage {
       statusTagHtml: AppointmentUtils.buildStatusTag(contactOutcome),
       pickupDetails: this.pickupDetails(appointment),
       canBeUpdated: this.appointmentIsInThePast(appointment),
+      canBeChanged,
       unpaidWorkHoursItems,
       otherRequirementsText,
       lastUpdatedBy: appointment.lastUpdatedBy,
+    } as ViewData
+
+    if (canBeChanged) {
+      data = {
+        ...data,
+        notes: appointment.notes || '',
+        compliance: `Work quality: ${fmtLabel(appointment.attendanceData?.workQuality || '')} <br> Behaviour: ${fmtLabel(appointment.attendanceData?.behaviour || '')}`,
+        outcome: contactOutcome?.name,
+      }
     }
+
+    return data
   }
 
   private appointmentActions(appointment: AppointmentDto): LinkItem[] {
