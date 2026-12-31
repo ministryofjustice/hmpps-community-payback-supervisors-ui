@@ -6,5 +6,6 @@ export type UpdateAppointmentOutcomeResultDto = {
     deliusId: number;
     errorMessage?: string | null;
     result: 'SUCCESS' | 'NOT_FOUND' | 'VERSION_CONFLICT' | 'SERVER_ERROR' | 'VALIDATION_ERROR';
+    warningCodes: Array<string>;
 };
 

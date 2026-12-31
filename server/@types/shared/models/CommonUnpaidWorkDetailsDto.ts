@@ -26,6 +26,7 @@ export type CommonUnpaidWorkDetailsDto = {
     eventNumber: number;
     eventOutcome: string;
     mainOffence: MainOffenceDto;
+    notes?: string | null;
     referralDate: string;
     /**
      * The total number of remaining minutes that can be credited to ETE appointments

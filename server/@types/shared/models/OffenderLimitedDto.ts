@@ -3,5 +3,8 @@
 /* tslint:disable */
 /* eslint-disable */
 import type { OffenderDto } from './OffenderDto';
-export type OffenderLimitedDto = OffenderDto;
+export type OffenderLimitedDto = (OffenderDto & {
+    exclusionMessage?: string | null;
+    restrictionMessage?: string | null;
+});
 
